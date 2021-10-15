@@ -1,0 +1,10 @@
+  {
+    "widget_name": "accordion",
+    "section_name": "section_title",
+    "control": [],
+    "repeatable": [
+      {
+        "tabs": ["tab_title","tab_content"]
+      }
+    ]
+  }

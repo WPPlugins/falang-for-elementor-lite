@@ -4,7 +4,7 @@ Plugin Name: Falang for Elementor Lite
 Description: Manage translation for Elementor with Falang
 Author: Faboba
 Author URI: https://www.faboba.com
-Version: 1.1
+Version: 1.2
 */
 
 use Elementor\Controls_Manager;
@@ -14,9 +14,9 @@ use Elementor\Element_Base;
 
 Class FalangElementor {
 
+    private static $elements = array(); //list of widgets translatable
 	var $default_language; //default language (Falang or QTranslate)
 	var $language_list; //list of active language (Falang or QTranslate)
-	public static $widgets = array(); //list of widgets translatable
 
 	function __construct() {
 
@@ -66,19 +66,61 @@ Class FalangElementor {
 		return Falang()->get_model()->get_languages_list( $args );
 	}
 
-	public static function widgetConfigTranslation( $attributes ){
-		if (empty($attributes['widget_name']) ){
-			return false;
-		} else {
-			$widget = sanitize_key($attributes['widget_name']);
-			self::$widgets[$widget] = $attributes;
-		}
-	}
+
+
 	function init_widgets() {
-		$falang_elementor_builder_widgets_files = glob( FALANG_ELEMENTOR_DIR . '/widgets/*.php' );
-		foreach ( $falang_elementor_builder_widgets_files as $widget_file ) {
-			require_once( $widget_file );
+        $this->loadConfigElements(FALANG_ELEMENTOR_DIR . '/widgets/*.json');
+        $this->loadConfigElements(FALANG_ELEMENTOR_DIR . '/widgets/xtemos/*.json');
+	}
+
+    private function loadConfigElements($path){
+        //load each element supported for translation
+        $files = glob($path);
+
+        foreach ( $files as $file ) {
+            if(is_file($file)){
+                $element = $this->loadJsonFile($file);
+                if (isset($element['widget_name'])){
+                    static::$elements[$element['widget_name']] = $element;
+                }
+            }
+        }
+    }
+
+    /**
+     * Loads a bootstrap config.
+     *
+     * @param string $file
+     * @param array  $parameters
+     *
+     * @return array
+     */
+    protected function loadJsonFile($file)
+    {
+        if (!$content = @file_get_contents($file)) {
+            throw new RuntimeException("Unable to load file '{$file}'");
+        }
+
+        if (!is_array($value = @json_decode($content, true))) {
+            throw new RuntimeException("Invalid JSON format in '{$file}'");
+        }
+
+        return $value;
 		}
+
+    public function getElements(){
+        return static::$elements;
+    }
+
+    /**
+     * @param $name
+     * @param $language
+     *
+     * @return string
+     */
+    private function getTranslatedFieldName($name, $language)
+    {
+        return $name . '_' . strtolower($language->locale);
 	}
 
 	/*
@@ -86,14 +128,17 @@ Class FalangElementor {
 	 * */
 	function after_section_end($section, $section_id){
 		$widget_name = $section->get_name();
-		if (!isset(self::$widgets[$widget_name]['section_name'])){return;}
-		$section_name = 'section_'.self::$widgets[$widget_name]['section_name'];
+        $elts = $this->getElements();
+
+		if (!isset($elts[$widget_name]['section_name'])){return;}
+		//can start with 'section_' due to extra widget like xtempos
+		$section_name = $elts[$widget_name]['section_name'];
 
 		if ( $section_name === $section_id ) {
 
 			//try override only on supported module
 			//module are all in lowercase
-			if (!array_key_exists($widget_name,self::$widgets)){return;}
+			if (!array_key_exists($widget_name,$elts)){return;}
 
 			$section_label =  $section->get_controls($section_name);
 
@@ -108,7 +153,7 @@ Class FalangElementor {
 
 
 				//add simple item (need to add a section)
-				if (isset(self::$widgets[$widget_name]['control']) && !empty(self::$widgets[$widget_name]['control'])){
+				if (isset($elts[$widget_name]['control']) && !empty($elts[$widget_name]['control'])){
 
 					//add section
 					$section->start_controls_section(
@@ -120,7 +165,7 @@ Class FalangElementor {
 						]
 					);
 
-					foreach (self::$widgets[$widget_name]['control'] as $key){
+					foreach ($elts[$widget_name]['control'] as $key){
 						$control = $section->get_controls($key);
 						$control_title = $control['name'].$language_slug;
 						$section->add_control(
@@ -139,8 +184,8 @@ Class FalangElementor {
 				}
 
 				//add repeatable item no section added all are aded in sub item.
-				if (isset(self::$widgets[$widget_name]['repeatable'])&& !empty(self::$widgets[$widget_name]['repeatable'])) {
-					$repeatable_name = array_keys(self::$widgets[$widget_name]['repeatable'])[0];
+				if (isset($elts[$widget_name]['repeatable'])&& !empty($elts[$widget_name]['repeatable'])) {
+					$repeatable_name = array_keys($elts[$widget_name]['repeatable'][0])[0];
 
     				// Get existing control
 					//$control = \Elementor\Plugin::instance()->controls_manager->get_control_from_stack( $section->get_unique_name(), 'icon_list' );
@@ -150,17 +195,17 @@ Class FalangElementor {
 						return;
 					}
 
-					foreach (self::$widgets[$widget_name]['repeatable'][$repeatable_name] as $key) {
+					foreach ($elts[$widget_name]['repeatable'][0][$repeatable_name] as $key) {
 						//construct elt to add
 						$elt =
 							[
 								'name' => $control['fields'][$key]['name'].$language_slug,
-								'label' => $control['fields'][$key]['label'].$language_slug,
+								'label' => $control['fields'][$key]['label'].'&nbsp;<span>'.$flag.'</span>',
 								'type' => $control['fields'][$key]['type'],
 								'placeholder' => isset($control['fields'][$key]['placeholder'])?$control['fields'][$key]['placeholder']:'',
 								'label_block' => isset($control['fields'][$key]['label_block'])?$control['fields'][$key]['label_block']:true,
 							];
-						$control['fields'][$key.$language_slug] = $elt;
+						$control['fields'][$this->getTranslatedFieldName($key,$language)] = $elt;
 					}
 
 					$section->update_control($repeatable_name,$control );
@@ -187,16 +232,17 @@ Class FalangElementor {
 
 	function frontend_widget_before_render( \Elementor\Element_Base $element){
 		$widget_name = $element->get_name();
+        $elts = $this->getElements();
 
 		//try override only on supported module
 		//module are all in lowercase
-		if (array_key_exists($widget_name,self::$widgets)){
+		if (array_key_exists($widget_name,$elts)){
 			$current_language = Falang()->get_current_language();
 			//manage sinple widget
-			if (isset(self::$widgets[$widget_name]['control']) && !empty(self::$widgets[$widget_name]['control'])) {
+			if (isset($elts[$widget_name]['control']) && !empty($elts[$widget_name]['control'])) {
 				if ( $current_language->locale != $this->get_default_language()->locale ) {
-					foreach ( self::$widgets[ $widget_name ]['control'] as $key ) {
-						$settings_key = sanitize_key( $key . '_' . $current_language->locale );
+					foreach ( $elts[ $widget_name ]['control'] as $key ) {
+						$settings_key = $this->getTranslatedFieldName($key,$current_language);
 						if ( $element->get_settings( $settings_key ) ) {
 							$element->set_settings( $key, $element->get_settings( $settings_key ) );
 						}
@@ -205,12 +251,13 @@ Class FalangElementor {
 			}
 
 			//manage repeatable item
-			if (isset(self::$widgets[$widget_name]['repeatable']) && !empty(self::$widgets[$widget_name]['repeatable'])) {
-				$repeatable_name = array_keys(self::$widgets[$widget_name]['repeatable'])[0];
+			if (isset($elts[$widget_name]['repeatable']) && !empty($elts[$widget_name]['repeatable'])) {
+                $repeatable_name = array_keys($elts[$widget_name]['repeatable'][0])[0];
 				$repeatable = $element->get_settings($repeatable_name);
-				foreach (self::$widgets[$widget_name]['repeatable'][$repeatable_name] as $key) {
+
+				foreach ($elts[$widget_name]['repeatable'][0][$repeatable_name] as $key) {
 					foreach ($repeatable as $index => $repeat){
-						$settings_key = sanitize_key($key . '_' . $current_language->locale);
+						$settings_key = $this->getTranslatedFieldName($key,$current_language);
 						if ( isset($repeat[$settings_key]) && !empty($repeat[$settings_key]) ) {
 							$repeatable[$index][$key] = $repeat[$settings_key];
 						}
