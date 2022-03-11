@@ -3,9 +3,9 @@ Contributors: sbouey
 Donate link: www.faboba.com/falangw/
 Tags: elementor, falang, multilanguage, multilingual,  translation
 Requires at least: 4.7
-Tested up to: 5.8
+Tested up to: 5.9
 Requires PHP: 5.6
-Stable tag: 1.2
+Stable tag: 1.3
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -21,6 +21,17 @@ You don't have to duplicate the page anymore to translate it, just translate onl
 
 Translate static text ,url, textarea, from the main language to other languages.
 
+= Lite and Pro Version  =
+
+The lite version has only a few wdigets (Accordion,Button,Heading,Text Editor )
+The Pro version add the other element from
+* Elementor Free
+* Elementor Pro
+* Xtemos
+* Ultimate Addon's
+* Element Addon Elementor
+* Angel Theme
+Other Widget/Theme can be done on demand.
 
 == Screenshots ==
 
@@ -42,14 +53,10 @@ Note : This plugin works with Falang. Make sure you have Falang installed and co
 
 == Changelog ==
 
-= 1.2 (27/04/2021) =
-* WordPress 5.7 support
-* change format of widget support
-* fix text-editor widget translation
-* fix banner size retina
-
-= 1.1 (28/10/2020) =
-* Add assets
+= 1.3 (2022/03/11) =
+- new lite pro version
+- remove icon-list (lite version)
+- remove testimonial (lite version)
 
 == Known issues ==
 * Post and Page need to be set to "all languages"

@@ -1,5 +1,0 @@
-{
-	"widget_name": "testimonial",
-	"section_name": "section_testimonial",
-	"control": ["testimonial_content","testimonial_job","link"]
-}
