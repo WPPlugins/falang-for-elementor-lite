@@ -1,5 +1,9 @@
 {
 	"widget_name": "button",
-	"section_name": "section_button",
-	"control": ["text","link"]
+	"sections":[
+		{
+			"section_name": "section_button",
+			"control": ["text","link"]
+		}
+	]
 }

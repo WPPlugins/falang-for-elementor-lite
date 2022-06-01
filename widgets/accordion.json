@@ -1,10 +1,14 @@
   {
     "widget_name": "accordion",
-    "section_name": "section_title",
-    "control": [],
-    "repeatable": [
+    "sections":[
       {
-        "tabs": ["tab_title","tab_content"]
+        "section_name": "section_title",
+        "control": [],
+        "repeatable": [
+          {
+            "tabs": ["tab_title","tab_content"]
+          }
+        ]
       }
     ]
   }

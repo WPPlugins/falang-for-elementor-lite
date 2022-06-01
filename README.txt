@@ -3,9 +3,9 @@ Contributors: sbouey
 Donate link: www.faboba.com/falangw/
 Tags: elementor, falang, multilanguage, multilingual,  translation
 Requires at least: 4.7
-Tested up to: 5.9
+Tested up to: 6.0
 Requires PHP: 5.6
-Stable tag: 1.3
+Stable tag: 1.4
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -30,6 +30,7 @@ The Pro version add the other element from
 * Xtemos
 * Ultimate Addon's
 * Element Addon Elementor
+* Sina Extension
 * Angel Theme
 Other Widget/Theme can be done on demand.
 
@@ -52,6 +53,10 @@ Note : This plugin works with Falang. Make sure you have Falang installed and co
   First time users should read the [Falang for Elementor - Documentation](https://www.faboba.com/en/wordpress/falang-for-elementor/presentation.html), which explains the basics (with screenshots - in English).
 
 == Changelog ==
+
+= 1.4 (2022/04/22) =
+- new json format to support array of sections
+- Pro - support for Sina extension for Elementor ( Banner Slider)
 
 = 1.3 (2022/03/11) =
 - new lite pro version

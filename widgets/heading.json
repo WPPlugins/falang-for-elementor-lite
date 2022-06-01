@@ -1,5 +1,9 @@
 {
 	"widget_name": "heading",
-	"section_name": "section_title",
-	"control": ["title","link"]
+	"sections":[
+		{
+			"section_name": "section_title",
+			"control": ["title","link"]
+		}
+	]
 }

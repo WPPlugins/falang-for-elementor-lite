@@ -1,5 +1,9 @@
 {
 	"widget_name": "text-editor",
-	"section_name": "section_editor",
-	"control": ["editor"]
+	"sections":[
+		{
+			"section_name": "section_editor",
+			"control": ["editor"]
+		}
+	]
 }

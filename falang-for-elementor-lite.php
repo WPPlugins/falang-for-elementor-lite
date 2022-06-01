@@ -4,7 +4,7 @@ Plugin Name: Falang for Elementor Lite
 Description: Manage translation for Elementor with Falang
 Author: Faboba
 Author URI: https://www.faboba.com
-Version: 1.3
+Version: 1.4
 */
 
 use Elementor\Controls_Manager;
@@ -78,9 +78,6 @@ class FalangElementor
         //backend
         //after section use for simple item
         add_action('elementor/element/after_section_end', array($this, 'after_section_end'), 10, 2);
-
-        //use for repeatable item
-        add_action('elementor/element/before_section_start', array($this, 'before_section_start'), 10, 3);
 
         //frontend translation
         add_action('elementor/frontend/widget/before_render', array($this, 'frontend_widget_before_render'));
@@ -175,154 +172,166 @@ class FalangElementor
 
     /*
      * backend method use to add translated field after the original section
+     * @since 1.4 - use arrays of sections in json
+     *            - add display of label before flag for section
      * */
     function after_section_end($section, $section_id)
     {
         $widget_name = $section->get_name();
         $elts = $this->getElements();
 
-        if (!isset($elts[$widget_name]['section_name'])) {
+        if (!isset($elts[$widget_name]['sections'])) {
             return;
         }
-        //can start with 'section_' due to extra widget like xtempos
-        $section_name = $elts[$widget_name]['section_name'];
 
-        if ($section_name === $section_id) {
+        $sections = $elts[$widget_name]['sections'];
 
-            //try override only on supported module
-            //module are all in lowercase
-            if (!array_key_exists($widget_name, $elts)) {
-                return;
+        foreach ($sections as $falang_section) {
+
+            //need to have a section_name
+            if (!isset($falang_section['section_name'])) {
+                continue;
             }
+            //can start with 'section_' due to extra widget like xtempos
+            $section_name = $falang_section['section_name'];
 
-            $section_label = $section->get_controls($section_name);
+            if ($section_name === $section_id) {
 
-            #Start Custom Settings Section
-            foreach ($this->language_list as $language) {
-                $language_slug = sanitize_key('_' . $language->locale);
-                $flag = $language->get_flag();
-                $section_name_locale = $section_name . '<span>' . $flag . '</span>';
-
-                //single item
-
-
-                //add simple item (need to add a section)
-                if (isset($elts[$widget_name]['control']) && !empty($elts[$widget_name]['control'])) {
-
-                    //add section
-                    $section->start_controls_section(
-                        $section_name_locale,
-                        [
-                            //'label' => __( $section_label['label'].' '.$language->locale, 'falang' ),
-                            'label' => '<span>' . $flag . '</span>',
-                            'tab' => $section_label['tab'],
-                        ]
-                    );
-
-                    foreach ($elts[$widget_name]['control'] as $key) {
-                        $control = $section->get_controls($key);
-                        $control_title = $control['name'] . $language_slug;
-                        $section->add_control(
-                            $control_title,
-                            [
-                                'label' => __($control['label'] . ' ' . $language->locale, 'falang-elementor'),
-                                'type' => $control['type'],
-                                'placeholder' => isset($control['placeholder']) ? $control['placeholder'] : '',
-                                'label_block' => isset($control['label_block']) ? $control['label_block'] : true,
-                            ]
-                        );
-                    }
-
-                    #End Custom Settings Section
-                    $section->end_controls_section();
+                //try override only on supported module
+                //module are all in lowercase
+                if (!array_key_exists($widget_name, $elts)) {
+                    return;
                 }
 
-                //add repeatable item no section added all are aded in sub item.
-                if (isset($elts[$widget_name]['repeatable']) && !empty($elts[$widget_name]['repeatable'])) {
-                    $repeatable_name = array_keys($elts[$widget_name]['repeatable'][0])[0];
+                $section_label = $section->get_controls($section_name);
 
-                    // Get existing control
-                    //$control = \Elementor\Plugin::instance()->controls_manager->get_control_from_stack( $section->get_unique_name(), 'icon_list' );
-                    $control = $section->get_controls($repeatable_name);
+                #Start Custom Settings Section
+                foreach ($this->language_list as $language) {
+                    $language_slug = sanitize_key('_' . $language->locale);
+                    $flag = $language->get_flag();
+                    $section_name_locale = $section_name . '<span>' . $flag . '</span>';
 
-                    if (is_wp_error($control)) {
-                        return;
-                    }
+                    //single item
 
-                    foreach ($elts[$widget_name]['repeatable'][0][$repeatable_name] as $key) {
-                        //construct elt to add
-                        $elt =
+
+                    //add simple item (need to add a section)
+                    if (isset($falang_section['control']) && !empty($falang_section['control'])) {
+
+                        //add section
+                        $section->start_controls_section(
+                            $section_name_locale,
                             [
-                                'name' => $control['fields'][$key]['name'] . $language_slug,
-                                'label' => $control['fields'][$key]['label'] . '&nbsp;<span>' . $flag . '</span>',
-                                'type' => $control['fields'][$key]['type'],
-                                'placeholder' => isset($control['fields'][$key]['placeholder']) ? $control['fields'][$key]['placeholder'] : '',
-                                'label_block' => isset($control['fields'][$key]['label_block']) ? $control['fields'][$key]['label_block'] : true,
-                            ];
-                        $control['fields'][$this->getTranslatedFieldName($key, $language)] = $elt;
+                                //'label' => __( $section_label['label'].' '.$language->locale, 'falang' ),
+                                'label' => '<span style="font-weight: 400;">'.$section_label['label'].' '.$flag.'</span>',
+                                'tab' => $section_label['tab'],
+                            ]
+                        );
+
+                        foreach ($falang_section['control'] as $key) {
+                            $control = $section->get_controls($key);
+                            $control_title = $control['name'] . $language_slug;
+                            $section->add_control(
+                                $control_title,
+                                [
+                                    'label' => __($control['label'] . ' ' . $language->locale, 'falang-elementor'),
+                                    'type' => $control['type'],
+                                    'placeholder' => isset($control['placeholder']) ? $control['placeholder'] : '',
+                                    'label_block' => isset($control['label_block']) ? $control['label_block'] : true,
+                                ]
+                            );
+                        }
+
+                        #End Custom Settings Section
+                        $section->end_controls_section();
                     }
 
-                    $section->update_control($repeatable_name, $control);
+                    //add repeatable item no section added all are aded in sub item.
+                    if (isset($falang_section['repeatable']) && !empty($falang_section['repeatable'])) {
+                        $repeatable_name = array_keys($falang_section['repeatable'][0])[0];
 
-                }//end repeatable
-                //add
+                        // Get existing control
+                        //$control = \Elementor\Plugin::instance()->controls_manager->get_control_from_stack( $section->get_unique_name(), 'icon_list' );
+                        $control = $section->get_controls($repeatable_name);
+
+                        if (is_wp_error($control)) {
+                            return;
+                        }
+
+                        foreach ($falang_section['repeatable'][0][$repeatable_name] as $key) {
+                            //construct elt to add
+                            $elt =
+                                [
+                                    'name' => $control['fields'][$key]['name'] . $language_slug,
+                                    'label' => $control['fields'][$key]['label'] . '&nbsp;<span>' . $flag . '</span>',
+                                    'type' => $control['fields'][$key]['type'],
+                                    'placeholder' => isset($control['fields'][$key]['placeholder']) ? $control['fields'][$key]['placeholder'] : '',
+                                    'label_block' => isset($control['fields'][$key]['label_block']) ? $control['fields'][$key]['label_block'] : true,
+                                ];
+                            $control['fields'][$this->getTranslatedFieldName($key, $language)] = $elt;
+                        }
+
+                        $section->update_control($repeatable_name, $control);
+
+                    }//end repeatable
+                    //add
 
 
-            }//end languages
-        }
+                }//end languages
+            }
+        } //end foreach
+
     }
 
-    function before_section_start($element, $section_id, $args)
-    {
-
-//		if ( $section_name === $section_id ) {
-//
-//		}
-        if ('section' === $element->get_name() && 'section_background' === $section_id) {
-//			if (isset(self::$widgets[$widget_name]['repeatable'])) {
-//
-//			}
-        }
-    }
-
+    /*
+     * Translate the content on front-end
+     * @since 1.4 support array of sections
+     * */
     function frontend_widget_before_render(\Elementor\Element_Base $element)
     {
         $widget_name = $element->get_name();
         $elts = $this->getElements();
 
-        //try override only on supported module
-        //module are all in lowercase
-        if (array_key_exists($widget_name, $elts)) {
-            $current_language = Falang()->get_current_language();
-            //manage sinple widget
-            if (isset($elts[$widget_name]['control']) && !empty($elts[$widget_name]['control'])) {
-                if ($current_language->locale != $this->get_default_language()->locale) {
-                    foreach ($elts[$widget_name]['control'] as $key) {
-                        $settings_key = $this->getTranslatedFieldName($key, $current_language);
-                        if ($element->get_settings($settings_key)) {
-                            $element->set_settings($key, $element->get_settings($settings_key));
+        if (!isset($elts[$widget_name]['sections'])) {
+            return;
+        }
+
+        $sections = $elts[$widget_name]['sections'];
+
+        foreach ($sections as $falang_section){
+            //try override only on supported module
+            //module are all in lowercase
+            if (array_key_exists($widget_name, $elts)) {
+                $current_language = Falang()->get_current_language();
+                //manage sinple widget
+                if (isset($falang_section['control']) && !empty($falang_section['control'])) {
+                    if ($current_language->locale != $this->get_default_language()->locale) {
+                        foreach ($falang_section['control'] as $key) {
+                            $settings_key = $this->getTranslatedFieldName($key, $current_language);
+                            if ($element->get_settings($settings_key)) {
+                                $element->set_settings($key, $element->get_settings($settings_key));
+                            }
                         }
                     }
                 }
-            }
 
-            //manage repeatable item
-            if (isset($elts[$widget_name]['repeatable']) && !empty($elts[$widget_name]['repeatable'])) {
-                $repeatable_name = array_keys($elts[$widget_name]['repeatable'][0])[0];
-                $repeatable = $element->get_settings($repeatable_name);
+                //manage repeatable item
+                if (isset($falang_section['repeatable']) && !empty($falang_section['repeatable'])) {
+                    $repeatable_name = array_keys($falang_section['repeatable'][0])[0];
+                    $repeatable = $element->get_settings($repeatable_name);
 
-                foreach ($elts[$widget_name]['repeatable'][0][$repeatable_name] as $key) {
-                    foreach ($repeatable as $index => $repeat) {
-                        $settings_key = $this->getTranslatedFieldName($key, $current_language);
-                        if (isset($repeat[$settings_key]) && !empty($repeat[$settings_key])) {
-                            $repeatable[$index][$key] = $repeat[$settings_key];
+                    foreach ($falang_section['repeatable'][0][$repeatable_name] as $key) {
+                        foreach ($repeatable as $index => $repeat) {
+                            $settings_key = $this->getTranslatedFieldName($key, $current_language);
+                            if (isset($repeat[$settings_key]) && !empty($repeat[$settings_key])) {
+                                $repeatable[$index][$key] = $repeat[$settings_key];
+                            }
                         }
                     }
+                    //override repeatable item with translation
+                    $element->set_settings($repeatable_name, $repeatable);
                 }
-                //override repeatable item with translation
-                $element->set_settings($repeatable_name, $repeatable);
-            }
 
+            }
         }
     }
 
