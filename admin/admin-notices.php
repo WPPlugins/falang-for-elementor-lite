@@ -437,7 +437,7 @@ class Admin_Notices {
         }
 
         // Check if have upgrade notices to show.
-        if ( version_compare( FALANG_ELEMENTOR_ELEMENTOR_PLUGIN_BASE, $upgrade_notice['version'], '>=' ) ) {
+        if ( version_compare( FALANG_ELEMENTOR_LITE_PLUGIN_BASE, $upgrade_notice['version'], '>=' ) ) {
 //            return false;
         }
 
