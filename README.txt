@@ -5,7 +5,7 @@ Tags: elementor, falang, multilanguage, multilingual,  translation
 Requires at least: 4.7
 Tested up to: 6.0
 Requires PHP: 5.6
-Stable tag: 1.5
+Stable tag: 1.6
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -29,6 +29,7 @@ The Pro version add the other element from
 * Elementor Pro
 * Xtemos
 * Ultimate Addon's
+* Happy Addons
 * Element Addon Elementor
 * Sina Extension
 * Angel Theme
@@ -60,6 +61,8 @@ Note : This plugin works with Falang. Make sure you have Falang installed and co
   First time users should read the [Falang for Elementor - Documentation](https://www.faboba.com/en/wordpress/falang-for-elementor/presentation.html), which explains the basics (with screenshots - in English).
 
 == Changelog ==
+= 1.6 (2022/09/26)
+* fix happy-elementor-addons wrapper link (content not translated)
 
 = 1.5 (2022/07/04)
 - remove notice on admin-notices

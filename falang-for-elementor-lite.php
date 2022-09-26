@@ -4,7 +4,7 @@ Plugin Name: Falang for Elementor Lite
 Description: Manage translation for Elementor with Falang
 Author: Faboba
 Author URI: https://www.faboba.com
-Version: 1.5
+Version: 1.6
 */
 
 use Elementor\Controls_Manager;
@@ -81,6 +81,11 @@ class FalangElementor
 
         //frontend translation
         add_action('elementor/frontend/widget/before_render', array($this, 'frontend_widget_before_render'), 9, 1);
+
+        //happy elementor wrapper link fix
+        if ( is_plugin_active( 'happy-elementor-addons/plugin.php' ) ) {
+            add_action('elementor/frontend/before_render', array($this, 'frontend_widget_before_render'), 1, 1);
+        }
 
     }
 
