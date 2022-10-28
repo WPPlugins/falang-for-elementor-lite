@@ -4,12 +4,9 @@ Plugin Name: Falang for Elementor Lite
 Description: Manage translation for Elementor with Falang
 Author: Faboba
 Author URI: https://www.faboba.com
-Version: 1.6
+Version: 1.7
 */
 
-use Elementor\Controls_Manager;
-use Elementor\Core\Schemes;
-use Elementor\Controls_Stack;
 use Elementor\Element_Base;
 
 class FalangElementor
@@ -83,7 +80,10 @@ class FalangElementor
         add_action('elementor/frontend/widget/before_render', array($this, 'frontend_widget_before_render'), 9, 1);
 
         //happy elementor wrapper link fix
-        if ( is_plugin_active( 'happy-elementor-addons/plugin.php' ) ) {
+        //lastudio fix wrapper link
+        if ( is_plugin_active( 'happy-elementor-addons/plugin.php' ) ||
+            is_plugin_active( 'lastudio/lastudio.php' ) ||
+            is_plugin_active( 'lastudio-element-kit/lastudio-element-kit.php' ) ) {
             add_action('elementor/frontend/before_render', array($this, 'frontend_widget_before_render'), 1, 1);
         }
 
@@ -255,7 +255,6 @@ class FalangElementor
                         $repeatable_name = array_keys($falang_section['repeatable'][0])[0];
 
                         // Get existing control
-                        //$control = \Elementor\Plugin::instance()->controls_manager->get_control_from_stack( $section->get_unique_name(), 'icon_list' );
                         $control = $section->get_controls($repeatable_name);
 
                         if (is_wp_error($control)) {

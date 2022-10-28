@@ -5,7 +5,7 @@ Tags: elementor, falang, multilanguage, multilingual,  translation
 Requires at least: 4.7
 Tested up to: 6.0
 Requires PHP: 5.6
-Stable tag: 1.6
+Stable tag: 1.7
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -33,6 +33,7 @@ The Pro version add the other element from
 * Element Addon Elementor
 * Sina Extension
 * Angel Theme
+* la-studio support
 Other Widget/Theme can be done on demand.
 
 = Quick start video =
@@ -61,6 +62,9 @@ Note : This plugin works with Falang. Make sure you have Falang installed and co
   First time users should read the [Falang for Elementor - Documentation](https://www.faboba.com/en/wordpress/falang-for-elementor/presentation.html), which explains the basics (with screenshots - in English).
 
 == Changelog ==
+= 1.7 (2022/10/28)
+* fix lastudio/lastudio-element-kit wrapper link (content not translated)
+
 = 1.6 (2022/09/26)
 * fix happy-elementor-addons wrapper link (content not translated)
 
@@ -81,3 +85,4 @@ Note : This plugin works with Falang. Make sure you have Falang installed and co
 == Known issues ==
 * Post and Page need to be set to "all languages"
 * Falang must be set to hide the default language slug
+* La-Studio footer ajax translation not supported
