@@ -1,13 +1,15 @@
 <?php
 /*
-Plugin Name: Falang for Elementor Lite
-Description: Manage translation for Elementor with Falang
-Author: Faboba
-Author URI: https://www.faboba.com
-Version: 1.7
+ * Plugin Name: Falang for Elementor Lite
+ * Description: Manage translation for Elementor with Falang
+ * Author: Faboba
+ * Author URI: https://www.faboba.com
+ * Version: 1.8
+ * Elementor tested up to: 3.8.1
+ * Elementor Pro tested up to: 3.7.7
 */
 
-use Elementor\Element_Base;
+use Elementor\Plugin;
 
 class FalangElementor
 {
@@ -61,6 +63,9 @@ class FalangElementor
         return static::$instance ?: static::$instance = new static();
     }
 
+    /**
+     * @since 1.8 add falang_is_supported_builder
+     */
     function init()
     {
 
@@ -87,6 +92,8 @@ class FalangElementor
             add_action('elementor/frontend/before_render', array($this, 'frontend_widget_before_render'), 1, 1);
         }
 
+        //remove content translation for Elementor page
+        add_filter( 'falang_is_supported_builder', array( $this, 'falang_is_supported_builder' ), 10, 2  );
     }
 
     function add_languages_module_tabs($tabs)
@@ -384,6 +391,19 @@ class FalangElementor
         $installed_plugins = get_plugins();
 
         return isset($installed_plugins[$file_path]);
+    }
+
+    /**
+     * @since 1.8 add builder name use to
+     * @return false if not supported , Elementor if supported (use for display)
+     */
+    public function falang_is_supported_builder($return,$post){
+			if (in_array('elementor/elementor.php',apply_filters( 'active_plugins', get_option( 'active_plugins' )))) {
+				if (Plugin::$instance->documents->get( $post->ID )->is_built_with_elementor()) {
+                    $return = 'Elementor';
+				}
+			}
+        return $return;
     }
 
 }

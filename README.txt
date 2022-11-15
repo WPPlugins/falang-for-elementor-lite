@@ -3,9 +3,9 @@ Contributors: sbouey
 Donate link: www.faboba.com/falangw/
 Tags: elementor, falang, multilanguage, multilingual,  translation
 Requires at least: 4.7
-Tested up to: 6.0
+Tested up to: 6.1
 Requires PHP: 5.6
-Stable tag: 1.7
+Stable tag: 1.8
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -62,13 +62,19 @@ Note : This plugin works with Falang. Make sure you have Falang installed and co
   First time users should read the [Falang for Elementor - Documentation](https://www.faboba.com/en/wordpress/falang-for-elementor/presentation.html), which explains the basics (with screenshots - in English).
 
 == Changelog ==
-= 1.7 (2022/10/28)
+
+= 1.8 (2022/11/15) =
+* add content display filtering for Elementor posts (post/page/product/cpt...)
+* compatible with WordPress 6.1
+* add Elementor compatibily tags
+
+= 1.7 (2022/10/28) =
 * fix lastudio/lastudio-element-kit wrapper link (content not translated)
 
-= 1.6 (2022/09/26)
+= 1.6 (2022/09/26) =
 * fix happy-elementor-addons wrapper link (content not translated)
 
-= 1.5 (2022/07/04)
+= 1.5 (2022/07/04) =
 - remove notice on admin-notices
 - change before_render filter priority to 9 (fix for Piotnet Addons For Elementor Pro)
 * compatible with WordPress 6.0
@@ -84,5 +90,5 @@ Note : This plugin works with Falang. Make sure you have Falang installed and co
 
 == Known issues ==
 * Post and Page need to be set to "all languages"
-* Falang must be set to hide the default language slug
+* Elementor preview needs to have “Show slug for main language” disabled in Falang Settings
 * La-Studio footer ajax translation not supported
