@@ -1,0 +1,12 @@
+{
+  "single" :
+  {
+    "flip-box": "section_side_a_content"
+  }
+,
+  "repeatable":
+  {
+    "form":["section_form_fields","form_fields"]
+  }
+
+}

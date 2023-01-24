@@ -4,18 +4,21 @@
  * Description: Manage translation for Elementor with Falang
  * Author: Faboba
  * Author URI: https://www.faboba.com
- * Version: 1.8
- * Elementor tested up to: 3.8.1
- * Elementor Pro tested up to: 3.7.7
+ * Version: 1.9
+ * Elementor tested up to: 3.10.1
+ * Elementor Pro tested up to: 3.10.2
 */
 
+use Elementor\Controls_Manager;
+use Elementor\Element_Base;
 use Elementor\Plugin;
 
 class FalangElementor
 {
 
     private static $elements = array(); //list of widgets translatable
-    var $default_language; //default language (Falang or QTranslate)
+    private static $elements_pro = array(); //list of widgets in pro version to display lite message
+    //    var $default_language; //default language (Falang or QTranslate)
     var $language_list; //list of active language (Falang or QTranslate)
     var $current_language; //list of active language (Falang or QTranslate)
 
@@ -65,6 +68,7 @@ class FalangElementor
 
     /**
      * @since 1.8 add falang_is_supported_builder
+     * @update 1.9 add message on lite version for supported widget on pro
      */
     function init()
     {
@@ -80,6 +84,11 @@ class FalangElementor
         //backend
         //after section use for simple item
         add_action('elementor/element/after_section_end', array($this, 'after_section_end'), 10, 2);
+
+        //elementor pro not published display message on each pro widget to upgrade
+        if ( !$this->is_falang_for_elementor_pro_activated()) {
+            add_action('elementor/element/after_section_end', array($this, 'after_section_end_add_free_message'), 10, 2);
+        }
 
         //frontend translation
         add_action('elementor/frontend/widget/before_render', array($this, 'frontend_widget_before_render'), 9, 1);
@@ -122,9 +131,17 @@ class FalangElementor
         return Falang()->get_model()->get_languages_list($args);
     }
 
+
+    /*
+     * @since 1.0
+     * @update 1.9 load pro version list to display message
+     * */
     function init_widgets()
     {
         $this->loadConfigElements(FALANG_ELEMENTOR_LITE_DIR . '/widgets/*.json');
+        if ( !$this->is_falang_for_elementor_pro_activated()) {
+            $this->loadProMessageElements(FALANG_ELEMENTOR_LITE_DIR . '/pro/*.json');
+        }
     }
 
     /*
@@ -144,6 +161,38 @@ class FalangElementor
             }
         }
     }
+
+    /*
+    * @since 1.9 load pro element to display message on lite version
+    * */
+    public function loadProMessageElements($path)
+    {
+        //load each element supported for translation
+        $files = glob($path);
+        foreach ($files as $file) {
+            if (is_file($file)) {
+                $this->mergeProMessageElements($file);
+            }
+        }
+    }
+
+    /*
+    * @since 1.9 load pro element to display message on lite version
+    * */
+    private function mergeProMessageElements($file){
+        $elements = $this->loadJsonFile($file);
+        if (isset(static::$elements_pro['single'])){
+            static::$elements_pro['single'] = array_merge(static::$elements_pro['single'],$elements['single']);
+        } else {
+            static::$elements_pro['single'] = $elements['single'];
+        }
+        if (isset(static::$elements_pro['repeatable'])){
+            static::$elements_pro['repeatable'] = array_merge(static::$elements_pro['repeatable'],$elements['repeatable']);
+        } else {
+            static::$elements_pro['repeatable'] = $elements['repeatable'];
+        }
+    }
+
 
     /**
      * Loads a bootstrap config.
@@ -297,7 +346,7 @@ class FalangElementor
      * Translate the content on front-end
      * @since 1.4 support array of sections
      * */
-    function frontend_widget_before_render(\Elementor\Element_Base $element)
+    function frontend_widget_before_render(Element_Base $element)
     {
         $widget_name = $element->get_name();
         $elts = $this->getElements();
@@ -393,6 +442,15 @@ class FalangElementor
         return isset($installed_plugins[$file_path]);
     }
 
+
+    /**
+     * @since 1.9 check if falang for elementor pro is active
+     *
+     */
+    private function is_falang_for_elementor_pro_activated(){
+        return is_plugin_active( 'falang-for-elementor/falang-for-elementor.php' );
+    }
+
     /**
      * @since 1.8 add builder name use to
      * @return false if not supported , Elementor if supported (use for display)
@@ -405,6 +463,84 @@ class FalangElementor
 			}
         return $return;
     }
+
+    /**
+     * @since 1.9 add message on addon's not supported in the lite
+     *
+     */
+    public function after_section_end_add_free_message($section, $section_id){
+        if (!isset(static::$elements_pro)){return;}
+        $elements = static::$elements_pro;
+        if(!isset($elements['single']) && !isset($elements['repeatable'])  ){return;}
+
+        $single_elts = $elements['single'];
+        $name =  $section->get_name();
+        if (isset($single_elts) && isset($name) && isset($single_elts[$name])) {
+            if ($single_elts[$name] === $section_id) {
+                $section_name = $single_elts[$name];
+                $section_label = $section->get_controls($section_name);
+
+                #Start Custom Settings Section
+                foreach ($this->language_list as $language) {
+                    $language_slug = sanitize_key('_' . $language->locale);
+                    $flag = $language->get_flag();
+                    $section_name_locale = $section_name . '<span>' . $flag . '</span>';
+
+                    //for simple item
+                    //add section
+                    $section->start_controls_section(
+                        $section_name_locale,
+                        [
+                            'label' => '<span style="font-weight: 400;">' . $section_label['label'] . ' ' . $flag . '</span>',
+                            'tab' => $section_label['tab'],
+                        ]
+                    );
+
+                    $section->add_control(
+                        $section_name . $language_slug,
+                        [
+                            'raw' => esc_html__('The Falang for Elementor Pro is needed to translate this widget.', 'falang-for-elementor-lite'),
+                            'type' => Controls_Manager::RAW_HTML,
+                            'content_classes' => 'elementor-panel-alert elementor-panel-alert-danger',
+                        ]
+                    );
+
+                    $section->end_controls_section();
+
+                }
+            }
+        }
+
+        //widget-name => [section,repeatable-item_name]
+        $repeatable_elts =  $elements['repeatable'];
+        if (isset($repeatable_elts) && isset($name) && isset($repeatable_elts[$name])) {
+            $key = $repeatable_elts[$name][0];
+            $repeatable_section = $repeatable_elts[$name][1];;
+
+                if ($key === $section_id) {
+
+                    // Get existing control
+                    $control = $section->get_controls($repeatable_section);
+
+                    if (is_wp_error($control)) {
+                        return;
+                    }
+                    //construct elt to add (one for all languages)
+                    $elt =
+                        [
+                            'raw' => esc_html__('The Falang for Elementor Pro is needed to translate this widget.', 'falang-for-elementor-lite'),
+                            'type' => Controls_Manager::RAW_HTML,
+                            'content_classes' => 'elementor-panel-alert elementor-panel-alert-danger',
+                        ];
+                    //$control['fields'][$this->getTranslatedFieldName($key, $language)] = $elt;
+                    $control['fields'][$key . '_fake'] = $elt;
+
+                    $section->update_control($repeatable_section, $control);
+
+                }
+
+        }
+   }
 
 }
 

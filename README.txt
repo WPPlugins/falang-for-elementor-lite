@@ -5,7 +5,7 @@ Tags: elementor, falang, multilanguage, multilingual,  translation
 Requires at least: 4.7
 Tested up to: 6.1
 Requires PHP: 5.6
-Stable tag: 1.8
+Stable tag: 1.9
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -62,6 +62,11 @@ Note : This plugin works with Falang. Make sure you have Falang installed and co
   First time users should read the [Falang for Elementor - Documentation](https://www.faboba.com/en/wordpress/falang-for-elementor/presentation.html), which explains the basics (with screenshots - in English).
 
 == Changelog ==
+
+= 1.9 (2023/01/24) =
+* display message on each supported widget in Falang for Elementor Pro
+* Elementor tested up to: 3.10.1
+* Elementor Pro tested up to: 3.10.2
 
 = 1.8 (2022/11/15) =
 * add content display filtering for Elementor posts (post/page/product/cpt...)
