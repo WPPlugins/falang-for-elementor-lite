@@ -4,9 +4,9 @@
  * Description: Manage translation for Elementor with Falang
  * Author: Faboba
  * Author URI: https://www.faboba.com
- * Version: 1.9
- * Elementor tested up to: 3.10.1
- * Elementor Pro tested up to: 3.10.2
+ * Version: 1.10
+ * Elementor tested up to: 3.10.2
+ * Elementor Pro tested up to: 3.10.3
 */
 
 use Elementor\Controls_Manager;
@@ -97,6 +97,7 @@ class FalangElementor
         //lastudio fix wrapper link
         if ( is_plugin_active( 'happy-elementor-addons/plugin.php' ) ||
             is_plugin_active( 'lastudio/lastudio.php' ) ||
+            is_plugin_active( 'bdthemes-element-pack-lite/bdthemes-element-pack-lite.php' ) ||
             is_plugin_active( 'lastudio-element-kit/lastudio-element-kit.php' ) ) {
             add_action('elementor/frontend/before_render', array($this, 'frontend_widget_before_render'), 1, 1);
         }

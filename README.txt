@@ -5,7 +5,7 @@ Tags: elementor, falang, multilanguage, multilingual,  translation
 Requires at least: 4.7
 Tested up to: 6.1
 Requires PHP: 5.6
-Stable tag: 1.9
+Stable tag: 1.10
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -34,6 +34,7 @@ The Pro version add the other element from
 * Sina Extension
 * Angel Theme
 * la-studio support
+* bdthemes-element-pack-lite support
 Other Widget/Theme can be done on demand.
 
 = Quick start video =
@@ -63,35 +64,8 @@ Note : This plugin works with Falang. Make sure you have Falang installed and co
 
 == Changelog ==
 
-= 1.9 (2023/01/24) =
-* display message on each supported widget in Falang for Elementor Pro
-* Elementor tested up to: 3.10.1
-* Elementor Pro tested up to: 3.10.2
-
-= 1.8 (2022/11/15) =
-* add content display filtering for Elementor posts (post/page/product/cpt...)
-* compatible with WordPress 6.1
-* add Elementor compatibily tags
-
-= 1.7 (2022/10/28) =
-* fix lastudio/lastudio-element-kit wrapper link (content not translated)
-
-= 1.6 (2022/09/26) =
-* fix happy-elementor-addons wrapper link (content not translated)
-
-= 1.5 (2022/07/04) =
-- remove notice on admin-notices
-- change before_render filter priority to 9 (fix for Piotnet Addons For Elementor Pro)
-* compatible with WordPress 6.0
-
-= 1.4 (2022/04/22) =
-- new json format to support array of sections
-- Pro - support for Sina extension for Elementor ( Banner Slider)
-
-= 1.3 (2022/03/11) =
-- new lite pro version
-- remove icon-list (lite version)
-- remove testimonial (lite version)
+= 1.10 (2023/02/08) =
+* support bdthemes-element-pack-lite (content was not translated)
 
 == Known issues ==
 * Post and Page need to be set to "all languages"

@@ -1,3 +1,19 @@
+= 1.9 (2023/01/24) =
+* display message on each supported widget in Falang for Elementor Pro
+* Elementor tested up to: 3.10.1
+* Elementor Pro tested up to: 3.10.2
+
+= 1.8 (2022/11/15) =
+* add content display filtering for Elementor posts (post/page/product/cpt...)
+* compatible with WordPress 6.1
+* add Elementor compatibily tags
+
+= 1.7 (2022/10/28) =
+* fix lastudio/lastudio-element-kit wrapper link (content not translated)
+
+= 1.6 (2022/09/26) =
+* fix happy-elementor-addons wrapper link (content not translated)
+
 = 1.6 (2022/09/26)
 * fix happy-elementor-addons wrapper link (content not translated)
 
