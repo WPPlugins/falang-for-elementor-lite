@@ -6,7 +6,8 @@
 ,
   "repeatable":
   {
-    "form":["section_form_fields","form_fields"]
+    "form":["section_form_fields","form_fields"],
+    "slides": ["background_image","heading","description","button_text","link"]
   }
 
 }

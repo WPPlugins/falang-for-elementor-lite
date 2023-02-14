@@ -4,9 +4,9 @@
  * Description: Manage translation for Elementor with Falang
  * Author: Faboba
  * Author URI: https://www.faboba.com
- * Version: 1.10
- * Elementor tested up to: 3.10.2
- * Elementor Pro tested up to: 3.10.3
+ * Version: 1.11
+ * Elementor tested up to: 3.11.0
+ * Elementor Pro tested up to: 3.11.0
 */
 
 use Elementor\Controls_Manager;
@@ -236,6 +236,7 @@ class FalangElementor
      * backend method use to add translated field after the original section
      * @since 1.4 - use arrays of sections in json
      *            - add display of label before flag for section
+     * @update 1.11 add options for single elements user for wpforms
      * */
     function after_section_end($section, $section_id)
     {
@@ -297,6 +298,7 @@ class FalangElementor
                                 [
                                     'label' => __($control['label'] . ' ' . $language->locale, 'falang-elementor'),
                                     'type' => $control['type'],
+                                    'options' => isset($control['options'])?$control['options']:'',
                                     'placeholder' => isset($control['placeholder']) ? $control['placeholder'] : '',
                                     'label_block' => isset($control['label_block']) ? $control['label_block'] : true,
                                 ]

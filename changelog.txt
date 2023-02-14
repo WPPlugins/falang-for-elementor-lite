@@ -1,3 +1,6 @@
+= 1.10 (2023/02/08) =
+* support bdthemes-element-pack-lite (content was not translated)
+
 = 1.9 (2023/01/24) =
 * display message on each supported widget in Falang for Elementor Pro
 * Elementor tested up to: 3.10.1

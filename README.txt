@@ -5,7 +5,7 @@ Tags: elementor, falang, multilanguage, multilingual,  translation
 Requires at least: 4.7
 Tested up to: 6.1
 Requires PHP: 5.6
-Stable tag: 1.10
+Stable tag: 1.11
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -35,6 +35,7 @@ The Pro version add the other element from
 * Angel Theme
 * la-studio support
 * bdthemes-element-pack-lite support
+* wpforms
 Other Widget/Theme can be done on demand.
 
 = Quick start video =
@@ -64,8 +65,11 @@ Note : This plugin works with Falang. Make sure you have Falang installed and co
 
 == Changelog ==
 
-= 1.10 (2023/02/08) =
-* support bdthemes-element-pack-lite (content was not translated)
+= 1.11 (2023/02/14) =
+* update pro support list slides
+* update pro support list wpforms
+* add options in backend translation (use for wpforms select)
+
 
 == Known issues ==
 * Post and Page need to be set to "all languages"
