@@ -3,9 +3,9 @@ Contributors: sbouey
 Donate link: www.faboba.com/falangw/
 Tags: elementor, falang, multilanguage, multilingual,  translation
 Requires at least: 4.7
-Tested up to: 6.1
+Tested up to: 6.2
 Requires PHP: 5.6
-Stable tag: 1.11
+Stable tag: 1.12
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -64,6 +64,12 @@ Note : This plugin works with Falang. Make sure you have Falang installed and co
   First time users should read the [Falang for Elementor - Documentation](https://www.faboba.com/en/wordpress/falang-for-elementor/presentation.html), which explains the basics (with screenshots - in English).
 
 == Changelog ==
+
+= 1.12 (2023/02/27) =
+* update pro support list Essentials Addons
+* update pro support list seafarer core (QI addons)
+* update pro support TheGem (TheGem template/widgets)
+
 
 = 1.11 (2023/02/14) =
 * update pro support list slides
