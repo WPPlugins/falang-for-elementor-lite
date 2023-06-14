@@ -4,9 +4,9 @@
  * Description: Manage translation for Elementor with Falang
  * Author: Faboba
  * Author URI: https://www.faboba.com
- * Version: 1.12
- * Elementor tested up to: 3.11.2
- * Elementor Pro tested up to: 3.11.3
+ * Version: 1.13
+ * Elementor tested up to: 3.13.4
+ * Elementor Pro tested up to: 3.12.2
 */
 
 use Elementor\Controls_Manager;
@@ -348,6 +348,7 @@ class FalangElementor
     /*
      * Translate the content on front-end
      * @since 1.4 support array of sections
+     * @since 1.13 fix image translation (not necessary to be translated)
      * */
     function frontend_widget_before_render(Element_Base $element)
     {
@@ -370,8 +371,17 @@ class FalangElementor
                     if ($current_language->locale != $this->get_default_language()->locale) {
                         foreach ($falang_section['control'] as $key) {
                             $settings_key = $this->getTranslatedFieldName($key, $current_language);
-                            if ($element->get_settings($settings_key)) {
-                                $element->set_settings($key, $element->get_settings($settings_key));
+                            $org_element = $element->get_settings($key);
+                            $trans_element = $element->get_settings($settings_key);
+                            if (!is_array($org_element)){//default case not an array
+                                if ($trans_element) {
+                                    $element->set_settings($key, $trans_element);
+                                }
+                            } else {
+                                //image supported actually need to use url
+                                if (isset($trans_element['url']) && !empty($trans_element['url'])){
+                                    $element->set_settings($key, $trans_element);
+                                }
                             }
                         }
                     }
