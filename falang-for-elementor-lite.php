@@ -4,9 +4,9 @@
  * Description: Manage translation for Elementor with Falang
  * Author: Faboba
  * Author URI: https://www.faboba.com
- * Version: 1.13
- * Elementor tested up to: 3.13.4
- * Elementor Pro tested up to: 3.12.2
+ * Version: 1.14
+ * Elementor tested up to: 3.14.0
+ * Elementor Pro tested up to: 3.14.0
 */
 
 use Elementor\Controls_Manager;
@@ -86,7 +86,7 @@ class FalangElementor
         add_action('elementor/element/after_section_end', array($this, 'after_section_end'), 10, 2);
 
         //elementor pro not published display message on each pro widget to upgrade
-        if ( !$this->is_falang_for_elementor_pro_activated()) {
+        if (!$this->is_falang_for_elementor_pro_activated()) {
             add_action('elementor/element/after_section_end', array($this, 'after_section_end_add_free_message'), 10, 2);
         }
 
@@ -95,15 +95,19 @@ class FalangElementor
 
         //happy elementor wrapper link fix
         //lastudio fix wrapper link
-        if ( is_plugin_active( 'happy-elementor-addons/plugin.php' ) ||
-            is_plugin_active( 'lastudio/lastudio.php' ) ||
-            is_plugin_active( 'bdthemes-element-pack-lite/bdthemes-element-pack-lite.php' ) ||
-            is_plugin_active( 'lastudio-element-kit/lastudio-element-kit.php' ) ) {
+        if (is_plugin_active('happy-elementor-addons/plugin.php') ||
+            is_plugin_active('lastudio/lastudio.php') ||
+            is_plugin_active('bdthemes-element-pack-lite/bdthemes-element-pack-lite.php') ||
+            is_plugin_active('lastudio-element-kit/lastudio-element-kit.php')) {
             add_action('elementor/frontend/before_render', array($this, 'frontend_widget_before_render'), 1, 1);
+        }
+        //essential-addons-for-elementor-lite/includes/Extensions/Wrapper_Link.php
+        if (is_plugin_active('essential-addons-for-elementor-lite/essential_adons_elementor.php')) {
+            $this->fix_wrapper_link_eael();
         }
 
         //remove content translation for Elementor page
-        add_filter( 'falang_is_supported_builder', array( $this, 'falang_is_supported_builder' ), 10, 2  );
+        add_filter('falang_is_supported_builder', array($this, 'falang_is_supported_builder'), 10, 2);
     }
 
     function add_languages_module_tabs($tabs)
@@ -140,7 +144,7 @@ class FalangElementor
     function init_widgets()
     {
         $this->loadConfigElements(FALANG_ELEMENTOR_LITE_DIR . '/widgets/*.json');
-        if ( !$this->is_falang_for_elementor_pro_activated()) {
+        if (!$this->is_falang_for_elementor_pro_activated()) {
             $this->loadProMessageElements(FALANG_ELEMENTOR_LITE_DIR . '/pro/*.json');
         }
     }
@@ -180,15 +184,16 @@ class FalangElementor
     /*
     * @since 1.9 load pro element to display message on lite version
     * */
-    private function mergeProMessageElements($file){
+    private function mergeProMessageElements($file)
+    {
         $elements = $this->loadJsonFile($file);
-        if (isset(static::$elements_pro['single'])){
-            static::$elements_pro['single'] = array_merge(static::$elements_pro['single'],$elements['single']);
+        if (isset(static::$elements_pro['single'])) {
+            static::$elements_pro['single'] = array_merge(static::$elements_pro['single'], $elements['single']);
         } else {
             static::$elements_pro['single'] = $elements['single'];
         }
-        if (isset(static::$elements_pro['repeatable'])){
-            static::$elements_pro['repeatable'] = array_merge(static::$elements_pro['repeatable'],$elements['repeatable']);
+        if (isset(static::$elements_pro['repeatable'])) {
+            static::$elements_pro['repeatable'] = array_merge(static::$elements_pro['repeatable'], $elements['repeatable']);
         } else {
             static::$elements_pro['repeatable'] = $elements['repeatable'];
         }
@@ -285,7 +290,7 @@ class FalangElementor
                             $section_name_locale,
                             [
                                 //'label' => __( $section_label['label'].' '.$language->locale, 'falang' ),
-                                'label' => '<span style="font-weight: 400;">'.$section_label['label'].' '.$flag.'</span>',
+                                'label' => '<span style="font-weight: 400;">' . $section_label['label'] . ' ' . $flag . '</span>',
                                 'tab' => $section_label['tab'],
                             ]
                         );
@@ -298,7 +303,7 @@ class FalangElementor
                                 [
                                     'label' => __($control['label'] . ' ' . $language->locale, 'falang-elementor'),
                                     'type' => $control['type'],
-                                    'options' => isset($control['options'])?$control['options']:'',
+                                    'options' => isset($control['options']) ? $control['options'] : '',
                                     'placeholder' => isset($control['placeholder']) ? $control['placeholder'] : '',
                                     'label_block' => isset($control['label_block']) ? $control['label_block'] : true,
                                 ]
@@ -361,7 +366,7 @@ class FalangElementor
 
         $sections = $elts[$widget_name]['sections'];
 
-        foreach ($sections as $falang_section){
+        foreach ($sections as $falang_section) {
             //try override only on supported module
             //module are all in lowercase
             if (array_key_exists($widget_name, $elts)) {
@@ -373,13 +378,13 @@ class FalangElementor
                             $settings_key = $this->getTranslatedFieldName($key, $current_language);
                             $org_element = $element->get_settings($key);
                             $trans_element = $element->get_settings($settings_key);
-                            if (!is_array($org_element)){//default case not an array
+                            if (!is_array($org_element)) {//default case not an array
                                 if ($trans_element) {
                                     $element->set_settings($key, $trans_element);
                                 }
                             } else {
                                 //image supported actually need to use url
-                                if (isset($trans_element['url']) && !empty($trans_element['url'])){
+                                if (isset($trans_element['url']) && !empty($trans_element['url'])) {
                                     $element->set_settings($key, $trans_element);
                                 }
                             }
@@ -460,20 +465,22 @@ class FalangElementor
      * @since 1.9 check if falang for elementor pro is active
      *
      */
-    private function is_falang_for_elementor_pro_activated(){
-        return is_plugin_active( 'falang-for-elementor/falang-for-elementor.php' );
+    private function is_falang_for_elementor_pro_activated()
+    {
+        return is_plugin_active('falang-for-elementor/falang-for-elementor.php');
     }
 
     /**
-     * @since 1.8 add builder name use to
      * @return false if not supported , Elementor if supported (use for display)
+     * @since 1.8 add builder name use to
      */
-    public function falang_is_supported_builder($return,$post){
-			if (in_array('elementor/elementor.php',apply_filters( 'active_plugins', get_option( 'active_plugins' )))) {
-				if (Plugin::$instance->documents->get( $post->ID )->is_built_with_elementor()) {
-                    $return = 'Elementor';
-				}
-			}
+    public function falang_is_supported_builder($return, $post)
+    {
+        if (in_array('elementor/elementor.php', apply_filters('active_plugins', get_option('active_plugins')))) {
+            if (Plugin::$instance->documents->get($post->ID)->is_built_with_elementor()) {
+                $return = 'Elementor';
+            }
+        }
         return $return;
     }
 
@@ -481,13 +488,18 @@ class FalangElementor
      * @since 1.9 add message on addon's not supported in the lite
      *
      */
-    public function after_section_end_add_free_message($section, $section_id){
-        if (!isset(static::$elements_pro)){return;}
+    public function after_section_end_add_free_message($section, $section_id)
+    {
+        if (!isset(static::$elements_pro)) {
+            return;
+        }
         $elements = static::$elements_pro;
-        if(!isset($elements['single']) && !isset($elements['repeatable'])  ){return;}
+        if (!isset($elements['single']) && !isset($elements['repeatable'])) {
+            return;
+        }
 
         $single_elts = $elements['single'];
-        $name =  $section->get_name();
+        $name = $section->get_name();
         if (isset($single_elts) && isset($name) && isset($single_elts[$name])) {
             if ($single_elts[$name] === $section_id) {
                 $section_name = $single_elts[$name];
@@ -525,35 +537,71 @@ class FalangElementor
         }
 
         //widget-name => [section,repeatable-item_name]
-        $repeatable_elts =  $elements['repeatable'];
+        $repeatable_elts = $elements['repeatable'];
         if (isset($repeatable_elts) && isset($name) && isset($repeatable_elts[$name])) {
             $key = $repeatable_elts[$name][0];
             $repeatable_section = $repeatable_elts[$name][1];;
 
-                if ($key === $section_id) {
+            if ($key === $section_id) {
 
-                    // Get existing control
-                    $control = $section->get_controls($repeatable_section);
+                // Get existing control
+                $control = $section->get_controls($repeatable_section);
 
-                    if (is_wp_error($control)) {
-                        return;
-                    }
-                    //construct elt to add (one for all languages)
-                    $elt =
-                        [
-                            'raw' => esc_html__('The Falang for Elementor Pro is needed to translate this widget.', 'falang-for-elementor-lite'),
-                            'type' => Controls_Manager::RAW_HTML,
-                            'content_classes' => 'elementor-panel-alert elementor-panel-alert-danger',
-                        ];
-                    //$control['fields'][$this->getTranslatedFieldName($key, $language)] = $elt;
-                    $control['fields'][$key . '_fake'] = $elt;
-
-                    $section->update_control($repeatable_section, $control);
-
+                if (is_wp_error($control)) {
+                    return;
                 }
+                //construct elt to add (one for all languages)
+                $elt =
+                    [
+                        'raw' => esc_html__('The Falang for Elementor Pro is needed to translate this widget.', 'falang-for-elementor-lite'),
+                        'type' => Controls_Manager::RAW_HTML,
+                        'content_classes' => 'elementor-panel-alert elementor-panel-alert-danger',
+                    ];
+                //$control['fields'][$this->getTranslatedFieldName($key, $language)] = $elt;
+                $control['fields'][$key . '_fake'] = $elt;
+
+                $section->update_control($repeatable_section, $control);
+
+            }
 
         }
-   }
+    }
+
+    /**
+     * remove the Essentiol Addons Elementor Wrapper Link action for before render priority 1
+     * because it's break the translation and put before the falang for Elementor Lite before_render action.
+     *
+     * @return void
+     * @since 1.14
+     *
+     */
+    public function fix_wrapper_link_eael(){
+        global $wp_filter;
+        global $wp_current_filter;
+        //see https://brickslabs.com/removing-action-filter-inside-a-plugins-namespaced-class-constructor/
+        $hook = 'elementor/frontend/before_render';
+        $class = 'Essential_Addons_Elementor\Extensions\Wrapper_Link';
+        if (isset($wp_filter[$hook])){
+            $filter = $wp_filter[$hook];
+            foreach ( $filter as $priority => $callbacks ) {
+                // loop through all the callbacks for the current priority
+                foreach ( $callbacks as $callback ) {
+                    // check if the callback is an array and the first element is the Eventin class
+                    if ( is_array( $callback['function'] ) && $callback['function'][0] instanceof $class ) {
+                        // remove the callback
+                        remove_filter( $hook, $callback['function'], $priority );
+                    }
+                }
+            }
+        }
+        //add falang for Elementor front-end translation
+        add_action('elementor/frontend/before_render', array($this, 'frontend_widget_before_render'), 1, 1);
+
+        if (isset($wp_filter[$hook])){
+            add_action('elementor/frontend/before_render', array('Essential_Addons_Elementor\Extensions\Wrapper_Link','before_render'), 1);
+        }
+
+    }
 
 }
 

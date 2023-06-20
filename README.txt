@@ -5,7 +5,7 @@ Tags: elementor, falang, multilanguage, multilingual,  translation
 Requires at least: 4.7
 Tested up to: 6.2
 Requires PHP: 5.6
-Stable tag: 1.13
+Stable tag: 1.14
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -27,10 +27,11 @@ The lite version has only a few wdigets (Accordion,Button,Heading,Text Editor )
 The Pro version add the other element from
 * Elementor Free
 * Elementor Pro
+* Element Addon Elementor
+* Essential Addons for Elementor
 * Xtemos
 * Ultimate Addon's
 * Happy Addons
-* Element Addon Elementor
 * Sina Extension
 * Angel Theme
 * la-studio support
@@ -67,6 +68,11 @@ Note : This plugin works with Falang. Make sure you have Falang installed and co
   First time users should read the [Falang for Elementor - Documentation](https://www.faboba.com/en/wordpress/falang-for-elementor/presentation.html), which explains the basics (with screenshots - in English).
 
 == Changelog ==
+
+= 1.14 (2023/06/20) =
+* fix support with Essential Addons for Elementor and the Wrapper Link (translation no more displayed)
+* update pro support list Elementor Pro Addons (animated-headline, call to action, countdown, hotspot, login,
+  media-carousel, price-list,testimonial-carousel)
 
 = 1.13 (2023/06/06) =
 * fix bug on image widget translation

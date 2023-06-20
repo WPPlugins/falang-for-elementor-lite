@@ -1,13 +1,21 @@
 {
   "single" :
   {
-    "flip-box": "section_side_a_content"
+    "animated-headline": "text_elements",
+    "flip-box": "section_side_a_content",
+    "call-to-action": "section_content",
+    "countdown": "section_countdown",
+    "login":"section_button_content"
   }
 ,
   "repeatable":
   {
     "form":["section_form_fields","form_fields"],
-    "slides": ["background_image","heading","description","button_text","link"]
+    "slides": ["section_slides","slides"],
+    "hotspot": ["hotspot_section","hotspot"],
+    "media-carousel": ["section_slides","slides"],
+    "price-list": ["section_list","price_list"],
+    "testimonial-carousel": ["section_slides","slides"]
   }
 
 }
