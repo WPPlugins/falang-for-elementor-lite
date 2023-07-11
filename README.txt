@@ -5,7 +5,7 @@ Tags: elementor, falang, multilanguage, multilingual,  translation
 Requires at least: 4.7
 Tested up to: 6.2
 Requires PHP: 5.6
-Stable tag: 1.14
+Stable tag: 1.15
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -29,6 +29,7 @@ The Pro version add the other element from
 * Elementor Pro
 * Element Addon Elementor
 * Essential Addons for Elementor
+* Nexgen
 * Xtemos
 * Ultimate Addon's
 * Happy Addons
@@ -45,9 +46,11 @@ Integrated in Elementor widget
 [vimeo https://vimeo.com/836109390]
 
 Falang and Falang for Elementor Lite
-_(French version with english subtitles)_
+_(English version)_
+[youtube https://youtu.be/ZEgIMY5mock]
 
-[youtube https://www.youtube.com/watch?v=BibeMgPEgME]
+_(French version with english subtitles)_
+[youtube https://youtu.be/BibeMgPEgME]
 
 == Screenshots ==
 
@@ -68,6 +71,11 @@ Note : This plugin works with Falang. Make sure you have Falang installed and co
   First time users should read the [Falang for Elementor - Documentation](https://www.faboba.com/en/wordpress/falang-for-elementor/presentation.html), which explains the basics (with screenshots - in English).
 
 == Changelog ==
+
+= 1.15 (2023/07/11) =
+* update pro support list Elementor Pro Addons (Blockquote, navigation widget )
+* update pro support list Nexgen (Nexgen all addons)
+* update Elementor tested up to last version
 
 = 1.14 (2023/06/20) =
 * fix support with Essential Addons for Elementor and the Wrapper Link (translation no more displayed)
