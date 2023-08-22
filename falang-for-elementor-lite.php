@@ -4,9 +4,9 @@
  * Description: Manage translation for Elementor with Falang
  * Author: Faboba
  * Author URI: https://www.faboba.com
- * Version: 1.15
- * Elementor tested up to: 3.14.1
- * Elementor Pro tested up to: 3.14.1
+ * Version: 1.16
+ * Elementor tested up to: 3.15.3
+ * Elementor Pro tested up to: 3.15.1
 */
 
 use Elementor\Controls_Manager;
@@ -95,9 +95,11 @@ class FalangElementor
 
         //happy elementor wrapper link fix
         //lastudio fix wrapper link
+        //powerpro pack wrapper link and custom cursor
         if (is_plugin_active('happy-elementor-addons/plugin.php') ||
             is_plugin_active('lastudio/lastudio.php') ||
             is_plugin_active('bdthemes-element-pack-lite/bdthemes-element-pack-lite.php') ||
+            is_plugin_active('powerpack-elements/powerpack-elements.php') ||
             is_plugin_active('lastudio-element-kit/lastudio-element-kit.php')) {
             add_action('elementor/frontend/before_render', array($this, 'frontend_widget_before_render'), 1, 1);
         }
@@ -242,6 +244,7 @@ class FalangElementor
      * @since 1.4 - use arrays of sections in json
      *            - add display of label before flag for section
      * @update 1.11 add options for single elements user for wpforms
+     * @update 1.16 fix warning when label is not set like section
      * */
     function after_section_end($section, $section_id)
     {
@@ -298,10 +301,11 @@ class FalangElementor
                         foreach ($falang_section['control'] as $key) {
                             $control = $section->get_controls($key);
                             $control_title = $control['name'] . $language_slug;
+                            $label = isset($control['label']) ?  $control['label']:'';
                             $section->add_control(
                                 $control_title,
                                 [
-                                    'label' => __($control['label'] . ' ' . $language->locale, 'falang-elementor'),
+                                    'label' => trim($label. ' ' . $language->locale),
                                     'type' => $control['type'],
                                     'options' => isset($control['options']) ? $control['options'] : '',
                                     'placeholder' => isset($control['placeholder']) ? $control['placeholder'] : '',
@@ -327,10 +331,11 @@ class FalangElementor
 
                         foreach ($falang_section['repeatable'][0][$repeatable_name] as $key) {
                             //construct elt to add
+                            $label = isset($control['fields'][$key]['label'])?$control['fields'][$key]['label']:"";
                             $elt =
                                 [
                                     'name' => $control['fields'][$key]['name'] . $language_slug,
-                                    'label' => $control['fields'][$key]['label'] . '&nbsp;<span>' . $flag . '</span>',
+                                    'label' => $label . '&nbsp;<span>' . $flag . '</span>',
                                     'type' => $control['fields'][$key]['type'],
                                     'placeholder' => isset($control['fields'][$key]['placeholder']) ? $control['fields'][$key]['placeholder'] : '',
                                     'label_block' => isset($control['fields'][$key]['label_block']) ? $control['fields'][$key]['label_block'] : true,

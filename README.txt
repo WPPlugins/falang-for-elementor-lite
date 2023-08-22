@@ -3,9 +3,9 @@ Contributors: sbouey
 Donate link: www.faboba.com/falangw/
 Tags: elementor, falang, multilanguage, multilingual,  translation
 Requires at least: 4.7
-Tested up to: 6.2
+Tested up to: 6.3
 Requires PHP: 5.6
-Stable tag: 1.15
+Stable tag: 1.16
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -72,6 +72,11 @@ Note : This plugin works with Falang. Make sure you have Falang installed and co
 
 == Changelog ==
 
+= 1.16 (2023/08/22) =
+* fix warning when label is not set
+* fix PowerPack Pro for Elementor translation (Wrapper link and Custom Cursor)
+* Wordpress 6.3 compatible
+
 = 1.15 (2023/07/11) =
 * update pro support list Elementor Pro Addons (Blockquote, navigation widget )
 * update pro support list Nexgen (Nexgen all addons)
@@ -80,7 +85,7 @@ Note : This plugin works with Falang. Make sure you have Falang installed and co
 = 1.14 (2023/06/20) =
 * fix support with Essential Addons for Elementor and the Wrapper Link (translation no more displayed)
 * update pro support list Elementor Pro Addons (animated-headline, call to action, countdown, hotspot, login,
-  media-carousel, price-list,testimonial-carousel)
+* media-carousel, price-list,testimonial-carousel)
 
 = 1.13 (2023/06/06) =
 * fix bug on image widget translation
