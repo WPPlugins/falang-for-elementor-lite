@@ -4,9 +4,9 @@
  * Description: Manage translation for Elementor with Falang
  * Author: Faboba
  * Author URI: https://www.faboba.com
- * Version: 1.16
- * Elementor tested up to: 3.15.3
- * Elementor Pro tested up to: 3.15.1
+ * Version: 1.17
+ * Elementor tested up to: 3.18.0
+ * Elementor Pro tested up to: 3.18.0
 */
 
 use Elementor\Controls_Manager;
@@ -245,6 +245,7 @@ class FalangElementor
      *            - add display of label before flag for section
      * @update 1.11 add options for single elements user for wpforms
      * @update 1.16 fix warning when label is not set like section
+     * @update 1.17 fix warning when label is not set in section_control
      * */
     function after_section_end($section, $section_id)
     {
@@ -274,7 +275,7 @@ class FalangElementor
                     return;
                 }
 
-                $section_label = $section->get_controls($section_name);
+                $section_control = $section->get_controls($section_name);
 
                 #Start Custom Settings Section
                 foreach ($this->language_list as $language) {
@@ -289,12 +290,13 @@ class FalangElementor
                     if (isset($falang_section['control']) && !empty($falang_section['control'])) {
 
                         //add section
+                        $section_label = isset($section_control['label']) ?  $section_control['label']:'';
                         $section->start_controls_section(
                             $section_name_locale,
                             [
-                                //'label' => __( $section_label['label'].' '.$language->locale, 'falang' ),
-                                'label' => '<span style="font-weight: 400;">' . $section_label['label'] . ' ' . $flag . '</span>',
-                                'tab' => $section_label['tab'],
+                                //'label' => __( $section_control['label'].' '.$language->locale, 'falang' ),
+                                'label' => '<span style="font-weight: 400;">' . $section_label . ' ' . $flag . '</span>',
+                                'tab' => $section_control['tab'],
                             ]
                         );
 
