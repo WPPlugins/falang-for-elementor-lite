@@ -4,8 +4,8 @@
  * Description: Manage translation for Elementor with Falang
  * Author: Faboba
  * Author URI: https://www.faboba.com
- * Version: 1.17
- * Elementor tested up to: 3.18.0
+ * Version: 1.18
+ * Elementor tested up to: 3.18.3
  * Elementor Pro tested up to: 3.18.0
 */
 
@@ -86,6 +86,7 @@ class FalangElementor
         add_action('elementor/element/after_section_end', array($this, 'after_section_end'), 10, 2);
 
         //elementor pro not published display message on each pro widget to upgrade
+        //test edit mode in the after_section_end_add_free_message function
         if (!$this->is_falang_for_elementor_pro_activated()) {
             add_action('elementor/element/after_section_end', array($this, 'after_section_end_add_free_message'), 10, 2);
         }
@@ -493,10 +494,16 @@ class FalangElementor
 
     /**
      * @since 1.9 add message on addon's not supported in the lite
+     * @since 1.18 fix warning message $section_label['label'] on front-end (should not be called)
+     *             Only add the free message on the edit Mode
      *
      */
     public function after_section_end_add_free_message($section, $section_id)
     {
+        if (!$this->is_edit_mode()){
+            return;
+        }
+
         if (!isset(static::$elements_pro)) {
             return;
         }
@@ -523,6 +530,7 @@ class FalangElementor
                     $section->start_controls_section(
                         $section_name_locale,
                         [
+                            //'label' => '<span style="font-weight: 400;">' . (isset($section_label['label']) ? $section_label['label'] : '')  . ' ' . $flag . '</span>',
                             'label' => '<span style="font-weight: 400;">' . $section_label['label'] . ' ' . $flag . '</span>',
                             'tab' => $section_label['tab'],
                         ]
@@ -563,6 +571,7 @@ class FalangElementor
                         'raw' => esc_html__('The Falang for Elementor Pro is needed to translate this widget.', 'falang-for-elementor-lite'),
                         'type' => Controls_Manager::RAW_HTML,
                         'content_classes' => 'elementor-panel-alert elementor-panel-alert-danger',
+                        'name' => $key. '_fake',//fake name to remove notice
                     ];
                 //$control['fields'][$this->getTranslatedFieldName($key, $language)] = $elt;
                 $control['fields'][$key . '_fake'] = $elt;
@@ -608,6 +617,14 @@ class FalangElementor
             add_action('elementor/frontend/before_render', array('Essential_Addons_Elementor\Extensions\Wrapper_Link','before_render'), 1);
         }
 
+    }
+
+    /*
+     * @from 1.18
+     * Check if we are on Edit mode
+    */
+    public function is_edit_mode(){
+        return Plugin::$instance->editor->is_edit_mode();
     }
 
 }

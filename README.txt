@@ -5,7 +5,7 @@ Tags: elementor, falang, multilanguage, multilingual,  translation
 Requires at least: 4.7
 Tested up to: 6.4
 Requires PHP: 5.6
-Stable tag: 1.17
+Stable tag: 1.18
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -71,6 +71,10 @@ Note : This plugin works with Falang. Make sure you have Falang installed and co
   First time users should read the [Falang for Elementor - Documentation](https://www.faboba.com/en/wordpress/falang-for-elementor/presentation.html), which explains the basics (with screenshots - in English).
 
 == Changelog ==
+
+= 1.18 (2024/01/04) =
+* fiw warning when section label not exist (front)
+* check edit mode to display free message
 
 = 1.17 (2023/12/04) =
 * fix notice Elementor 3.18
