@@ -4,9 +4,9 @@
  * Description: Manage translation for Elementor with Falang
  * Author: Faboba
  * Author URI: https://www.faboba.com
- * Version: 1.18
+ * Version: 1.19
  * Elementor tested up to: 3.18.3
- * Elementor Pro tested up to: 3.18.0
+ * Elementor Pro tested up to: 3.18.3
 */
 
 use Elementor\Controls_Manager;
@@ -247,6 +247,7 @@ class FalangElementor
      * @update 1.11 add options for single elements user for wpforms
      * @update 1.16 fix warning when label is not set like section
      * @update 1.17 fix warning when label is not set in section_control
+     * @update 1.19 fix option on link , change the way the extra param's are added in the array
      * */
     function after_section_end($section, $section_id)
     {
@@ -305,15 +306,19 @@ class FalangElementor
                             $control = $section->get_controls($key);
                             $control_title = $control['name'] . $language_slug;
                             $label = isset($control['label']) ?  $control['label']:'';
+
+                            //build translated controls
+                            $newControl = [
+                                'label' => trim($label. ' ' . $language->locale),
+                                'type' => $control['type'],
+                            ];
+                            if (isset($control['placeholder'])){$newControl['placeholder'] = $control['placeholder'];}
+                            if (isset($control['options'])){$newControl['options'] = $control['options'];}
+                            if (isset($control['label_block'])){$newControl['label_block'] = $control['options'];}
+
+                            //add new control to the section
                             $section->add_control(
-                                $control_title,
-                                [
-                                    'label' => trim($label. ' ' . $language->locale),
-                                    'type' => $control['type'],
-                                    'options' => isset($control['options']) ? $control['options'] : '',
-                                    'placeholder' => isset($control['placeholder']) ? $control['placeholder'] : '',
-                                    'label_block' => isset($control['label_block']) ? $control['label_block'] : true,
-                                ]
+                                $control_title,$newControl
                             );
                         }
 
@@ -335,15 +340,16 @@ class FalangElementor
                         foreach ($falang_section['repeatable'][0][$repeatable_name] as $key) {
                             //construct elt to add
                             $label = isset($control['fields'][$key]['label'])?$control['fields'][$key]['label']:"";
-                            $elt =
+                            $newControl =
                                 [
                                     'name' => $control['fields'][$key]['name'] . $language_slug,
                                     'label' => $label . '&nbsp;<span>' . $flag . '</span>',
-                                    'type' => $control['fields'][$key]['type'],
-                                    'placeholder' => isset($control['fields'][$key]['placeholder']) ? $control['fields'][$key]['placeholder'] : '',
-                                    'label_block' => isset($control['fields'][$key]['label_block']) ? $control['fields'][$key]['label_block'] : true,
+                                    'type' => $control['fields'][$key]['type']
                                 ];
-                            $control['fields'][$this->getTranslatedFieldName($key, $language)] = $elt;
+                            if (isset($control['fields'][$key]['placeholder'])){$newControl['placeholder'] = $control['fields'][$key]['placeholder'];}
+                            if (isset($control['fields'][$key]['label_block'])){$newControl['label_block'] = $control['fields'][$key]['label_block'];}
+
+                            $control['fields'][$this->getTranslatedFieldName($key, $language)] = $newControl;
                         }
 
                         $section->update_control($repeatable_name, $control);
