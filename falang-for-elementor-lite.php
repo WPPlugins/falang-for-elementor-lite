@@ -4,9 +4,9 @@
  * Description: Manage translation for Elementor with Falang
  * Author: Faboba
  * Author URI: https://www.faboba.com
- * Version: 1.19
- * Elementor tested up to: 3.18.3
- * Elementor Pro tested up to: 3.18.3
+ * Version: 1.20
+ * Elementor tested up to: 3.19.4
+ * Elementor Pro tested up to: 3.19.3
 */
 
 use Elementor\Controls_Manager;
@@ -18,9 +18,10 @@ class FalangElementor
 
     private static $elements = array(); //list of widgets translatable
     private static $elements_pro = array(); //list of widgets in pro version to display lite message
-    //    var $default_language; //default language (Falang or QTranslate)
+
     var $language_list; //list of active language (Falang or QTranslate)
     var $current_language; //list of active language (Falang or QTranslate)
+    var $default_language;
 
     private $admin_notices;
 
@@ -248,6 +249,7 @@ class FalangElementor
      * @update 1.16 fix warning when label is not set like section
      * @update 1.17 fix warning when label is not set in section_control
      * @update 1.19 fix option on link , change the way the extra param's are added in the array
+     * @update 1.20 fix typo eror in the new extra param's way
      * */
     function after_section_end($section, $section_id)
     {
@@ -314,7 +316,7 @@ class FalangElementor
                             ];
                             if (isset($control['placeholder'])){$newControl['placeholder'] = $control['placeholder'];}
                             if (isset($control['options'])){$newControl['options'] = $control['options'];}
-                            if (isset($control['label_block'])){$newControl['label_block'] = $control['options'];}
+                            if (isset($control['label_block'])){$newControl['label_block'] = $control['label_block'];}
 
                             //add new control to the section
                             $section->add_control(
