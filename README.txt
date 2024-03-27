@@ -5,7 +5,7 @@ Tags: elementor, falang, multilanguage, multilingual,  translation
 Requires at least: 4.7
 Tested up to: 6.4
 Requires PHP: 5.6
-Stable tag: 1.20
+Stable tag: 1.21
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -24,6 +24,9 @@ Translate static text ,url, textarea, from the main language to other languages.
 = Lite and Pro Version  =
 
 The lite version has only a few wdigets (Accordion,Button,Heading,Text Editor )
+
+The pro version support Google/Azure/Lingvanex translation for the text editor.
+
 The Pro version add the other element from
 * Elementor Free
 * Elementor Pro
@@ -74,6 +77,9 @@ Note : This plugin works with Falang. Make sure you have Falang installed and co
   First time users should read the [Falang for Elementor - Documentation](https://www.faboba.com/en/wordpress/falang-for-elementor/presentation.html), which explains the basics (with screenshots - in English).
 
 == Changelog ==
+
+= 1.21 (2024/03/27) =
+* add Translate button on text-editor
 
 = 1.20 (2024/02/29) =
 * fix deprecated php 8.2

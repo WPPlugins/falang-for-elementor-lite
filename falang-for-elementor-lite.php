@@ -4,8 +4,8 @@
  * Description: Manage translation for Elementor with Falang
  * Author: Faboba
  * Author URI: https://www.faboba.com
- * Version: 1.20
- * Elementor tested up to: 3.19.4
+ * Version: 1.21
+ * Elementor tested up to: 3.20.3
  * Elementor Pro tested up to: 3.19.3
 */
 
@@ -112,6 +112,7 @@ class FalangElementor
 
         //remove content translation for Elementor page
         add_filter('falang_is_supported_builder', array($this, 'falang_is_supported_builder'), 10, 2);
+
     }
 
     function add_languages_module_tabs($tabs)
@@ -249,7 +250,8 @@ class FalangElementor
      * @update 1.16 fix warning when label is not set like section
      * @update 1.17 fix warning when label is not set in section_control
      * @update 1.19 fix option on link , change the way the extra param's are added in the array
-     * @update 1.20 fix typo eror in the new extra param's way
+     * @update 1.20 fix typo error in the new extra param's way
+     * @update 1.21 add Translate button and hidden field
      * */
     function after_section_end($section, $section_id)
     {
@@ -285,10 +287,9 @@ class FalangElementor
                 foreach ($this->language_list as $language) {
                     $language_slug = sanitize_key('_' . $language->locale);
                     $flag = $language->get_flag();
-                    $section_name_locale = $section_name . '<span>' . $flag . '</span>';
+                    $section_name_locale = $section_name . '_<span>' . $flag . '</span>';
 
                     //single item
-
 
                     //add simple item (need to add a section)
                     if (isset($falang_section['control']) && !empty($falang_section['control'])) {
@@ -303,6 +304,12 @@ class FalangElementor
                                 'tab' => $section_control['tab'],
                             ]
                         );
+
+                        //add for translate button hidden field for target (only 1 by section
+                        if (isset($elts[$widget_name]["translate_service"]) && $elts[$widget_name]["translate_service"]) {
+                            $this->add_hidden_language_field($section,$language);
+                        }
+
 
                         foreach ($falang_section['control'] as $key) {
                             $control = $section->get_controls($key);
@@ -322,6 +329,12 @@ class FalangElementor
                             $section->add_control(
                                 $control_title,$newControl
                             );
+
+                           //add translate button (need the language hidden field)
+                            if (isset($elts[$widget_name]["translate_service"]) && $elts[$widget_name]["translate_service"]) {
+                                $this->add_translate_button($section,$key,$language);
+                            }
+
                         }
 
                         #End Custom Settings Section
@@ -634,6 +647,60 @@ class FalangElementor
     public function is_edit_mode(){
         return Plugin::$instance->editor->is_edit_mode();
     }
+
+    /*
+     * Add target hidden language field in the section use to translate
+     *
+     * from 1.21
+     *
+     * */
+    private function add_hidden_language_field(&$section,$language){
+        $language_slug = sanitize_key('_' . $language->locale);
+        $section->add_control(
+            'targetLang'. $language_slug,[
+                'type' => Controls_Manager::HIDDEN,
+                'label' => '',
+                'default' => $language->locale
+            ]
+        );
+    }
+
+    /*
+     * Add translate button after the editor
+     *
+     * from 1.21
+     *
+     * */
+    private function add_translate_button(&$section,$key,$language){
+        $language_slug = sanitize_key('_' . $language->locale);
+        $text = 'Translate (Pro Only)';
+        if ($this->is_falang_for_elementor_pro_activated()){
+            $text = 'Translate';
+            if (!Falang()->get_model()->get_option('enable_service')){
+                $text = "Translate (not enabled)";
+            }
+        }
+
+        //add event on pro version and service enabled
+        $event = '';
+        if ($this->is_falang_for_elementor_pro_activated() && Falang()->get_model()->get_option('enable_service')){
+            $event = 'service:content:translate';
+        }
+
+        $section->add_control(
+            'generate_'.$key. $language_slug,
+            [
+                'type' => Controls_Manager::BUTTON,
+                'label' => '',
+                'show_label' => false,
+                'text' => esc_html__($text, 'falang-for-elmentor-lite'),
+                'button_type' => 'translate',//elementor-button-translate class
+                'event' => $event
+            ]
+        );
+
+    }
+
 
 }
 
