@@ -4,9 +4,9 @@
  * Description: Manage translation for Elementor with Falang
  * Author: Faboba
  * Author URI: https://www.faboba.com
- * Version: 1.22
- * Elementor tested up to: 3.21.5
- * Elementor Pro tested up to: 3.21.5
+ * Version: 1.23
+ * Elementor tested up to: 3.23.4
+ * Elementor Pro tested up to: 3.23.3
 */
 
 use Elementor\Controls_Manager;
@@ -252,6 +252,7 @@ class FalangElementor
      * @update 1.19 fix option on link , change the way the extra param's are added in the array
      * @update 1.20 fix typo error in the new extra param's way
      * @update 1.21 add Translate button and hidden field
+     * @update 1.23 add condition on field translation (display only if necessary)
      * */
     function after_section_end($section, $section_id)
     {
@@ -324,6 +325,7 @@ class FalangElementor
                             if (isset($control['placeholder'])){$newControl['placeholder'] = $control['placeholder'];}
                             if (isset($control['options'])){$newControl['options'] = $control['options'];}
                             if (isset($control['label_block'])){$newControl['label_block'] = $control['label_block'];}
+                            if (isset($control['condition'])){$newControl['condition'] = $control['condition'];}
 
                             //add new control to the section
                             $section->add_control(
@@ -363,6 +365,7 @@ class FalangElementor
                                 ];
                             if (isset($control['fields'][$key]['placeholder'])){$newControl['placeholder'] = $control['fields'][$key]['placeholder'];}
                             if (isset($control['fields'][$key]['label_block'])){$newControl['label_block'] = $control['fields'][$key]['label_block'];}
+                            if (isset($control['fields'][$key]['condition'])){$newControl['condition'] = $control['fields'][$key]['condition'];}
 
                             $control['fields'][$this->getTranslatedFieldName($key, $language)] = $newControl;
                         }

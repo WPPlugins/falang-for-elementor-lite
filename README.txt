@@ -3,9 +3,9 @@ Contributors: sbouey
 Donate link: www.faboba.com/falangw/
 Tags: elementor, falang, multilanguage, multilingual,  translation
 Requires at least: 4.7
-Tested up to: 6.5
+Tested up to: 6.6
 Requires PHP: 5.6
-Stable tag: 1.22
+Stable tag: 1.23
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -33,6 +33,8 @@ The Pro version add the other element from
 * Cozy Addon Elementor
 * Element Addon Elementor
 * Essential Addons for Elementor
+* UICore Elements
+* Element Pack Pro (BdThemes)
 * Happy
 * Nexgen
 * OceanWP
@@ -78,6 +80,11 @@ Note : This plugin works with Falang. Make sure you have Falang installed and co
   First time users should read the [Falang for Elementor - Documentation](https://www.faboba.com/en/wordpress/falang-for-elementor/presentation.html), which explains the basics (with screenshots - in English).
 
 == Changelog ==
+
+= 1.23 (2024/08/23) =
+* add condition support on translated field (only display if necessary)
+* fix bug on view new version details
+* Compatile WordPress 6.6
 
 = 1.22 (2024/05/20) =
 * Compatile WordPress 6.5

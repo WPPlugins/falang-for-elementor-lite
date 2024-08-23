@@ -7,7 +7,8 @@
     "call-to-action": "section_content",
     "countdown": "section_countdown",
     "login":"section_button_content",
-    "post-navigation": "section_post_navigation_content"
+    "post-navigation": "section_post_navigation_content",
+    "posts": "section_pagination"
   }
 ,
   "repeatable":
