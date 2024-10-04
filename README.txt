@@ -5,7 +5,7 @@ Tags: elementor, falang, multilanguage, multilingual,  translation
 Requires at least: 4.7
 Tested up to: 6.6
 Requires PHP: 5.6
-Stable tag: 1.23
+Stable tag: 1.24
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -81,9 +81,11 @@ Note : This plugin works with Falang. Make sure you have Falang installed and co
 
 == Changelog ==
 
+= 1.24 (2024/10/04) =
+* fix essential wrapper link error on php 8.1+
+
 = 1.23 (2024/08/23) =
 * add condition support on translated field (only display if necessary)
-* fix bug on view new version details
 * Compatile WordPress 6.6
 
 = 1.22 (2024/05/20) =

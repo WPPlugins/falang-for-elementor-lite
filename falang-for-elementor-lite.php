@@ -4,9 +4,9 @@
  * Description: Manage translation for Elementor with Falang
  * Author: Faboba
  * Author URI: https://www.faboba.com
- * Version: 1.23
- * Elementor tested up to: 3.23.4
- * Elementor Pro tested up to: 3.23.3
+ * Version: 1.24
+ * Elementor tested up to: 3.24.5
+ * Elementor Pro tested up to: 3.24.3
 */
 
 use Elementor\Controls_Manager;
@@ -70,6 +70,7 @@ class FalangElementor
     /**
      * @since 1.8 add falang_is_supported_builder
      * @update 1.9 add message on lite version for supported widget on pro
+     * @update 1.24 remove code for essential addon's wrapper link and use classic way with priority
      */
     function init()
     {
@@ -100,14 +101,11 @@ class FalangElementor
         //powerpro pack wrapper link and custom cursor
         if (is_plugin_active('happy-elementor-addons/plugin.php') ||
             is_plugin_active('lastudio/lastudio.php') ||
+            is_plugin_active('essential-addons-for-elementor-lite/essential_adons_elementor.php') ||
             is_plugin_active('bdthemes-element-pack-lite/bdthemes-element-pack-lite.php') ||
             is_plugin_active('powerpack-elements/powerpack-elements.php') ||
             is_plugin_active('lastudio-element-kit/lastudio-element-kit.php')) {
             add_action('elementor/frontend/before_render', array($this, 'frontend_widget_before_render'), 1, 1);
-        }
-        //essential-addons-for-elementor-lite/includes/Extensions/Wrapper_Link.php
-        if (is_plugin_active('essential-addons-for-elementor-lite/essential_adons_elementor.php')) {
-            $this->fix_wrapper_link_eael();
         }
 
         //remove content translation for Elementor page
@@ -608,6 +606,7 @@ class FalangElementor
     }
 
     /**
+     * NO MORE IN USE Prioriry is set to 100 in Wrapper_Link since 1.24
      * remove the Essentiol Addons Elementor Wrapper Link action for before render priority 1
      * because it's break the translation and put before the falang for Elementor Lite before_render action.
      *
@@ -638,7 +637,8 @@ class FalangElementor
         add_action('elementor/frontend/before_render', array($this, 'frontend_widget_before_render'), 1, 1);
 
         if (isset($wp_filter[$hook])){
-            add_action('elementor/frontend/before_render', array('Essential_Addons_Elementor\Extensions\Wrapper_Link','before_render'), 1);
+            //don't work on 8.1+ version
+            //add_action('elementor/frontend/before_render', array('Essential_Addons_Elementor\Extensions\Wrapper_Link','before_render'), 1);
         }
 
     }
