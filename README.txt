@@ -3,9 +3,9 @@ Contributors: sbouey
 Donate link: www.faboba.com/falangw/
 Tags: elementor, falang, multilanguage, multilingual,  translation
 Requires at least: 4.7
-Tested up to: 6.6
+Tested up to: 6.7
 Requires PHP: 5.6
-Stable tag: 1.24
+Stable tag: 1.25
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -80,6 +80,11 @@ Note : This plugin works with Falang. Make sure you have Falang installed and co
   First time users should read the [Falang for Elementor - Documentation](https://www.faboba.com/en/wordpress/falang-for-elementor/presentation.html), which explains the basics (with screenshots - in English).
 
 == Changelog ==
+
+= 1.25 (2025/01/13)
+* Message if Elementor Element caching enabled (Falang for Elementor can't work in front-end)
+* add Nested tab message for pro version
+* Compatile WordPress 6.7
 
 = 1.24 (2024/10/04) =
 * fix essential wrapper link error on php 8.1+

@@ -4,9 +4,9 @@
  * Description: Manage translation for Elementor with Falang
  * Author: Faboba
  * Author URI: https://www.faboba.com
- * Version: 1.24
- * Elementor tested up to: 3.24.5
- * Elementor Pro tested up to: 3.24.3
+ * Version: 1.25
+ * Elementor tested up to: 3.26.4
+ * Elementor Pro tested up to: 3.26.0
 */
 
 use Elementor\Controls_Manager;

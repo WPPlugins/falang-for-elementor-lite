@@ -10,6 +10,7 @@
 namespace Falang\Elementor\Admin;
 
 use Falang\Core\Button;
+use Elementor\Plugin;
 
 class Admin_Notices {
 
@@ -98,6 +99,13 @@ class Admin_Notices {
 
 
 			//Core notices are always displayed
+
+            //add message if experirement cache is enabled
+            if ( Plugin::$instance->experiments->is_feature_active( 'e_element_cache' ) ) {
+                if ($this->notice_element_cache_enabled()){
+                    return;
+                }
+            }
 
             //upgrade notice is displayed only when necessary return true)
             //on false try to display other notice
@@ -466,6 +474,37 @@ class Admin_Notices {
                 'url' => $upgrade_url,
             ],
             'id' => $notice_id,
+        ];
+
+        $this->print_admin_notice( $options );
+
+        return true;
+    }
+
+    /**
+     * First activation notice
+     *
+     * @since 1.3
+     */
+    private function notice_element_cache_enabled() {
+        $notice_id = 'element_cache';
+
+        if ( ! current_user_can( 'manage_options' ) ) {
+            return false;
+        }
+
+        $elementor_settings_url = self_admin_url( 'admin.php?page=elementor-settings#tab-experiments' );
+
+        $options = [
+            'title' => esc_html__( 'Elementor: Experimental Cache', 'falang-for-elementor-lite' ),
+            'description' => __( 'Elementor experimental caching is enabled, you have to disabled it to make Falang for Elementor working on Front-end. Elementor / Settings / Features', 'falang-for-elementor-lite' ),
+            'id' => $notice_id,
+            'classes' => [ 'alert', 'falang-notice' ],
+             'button' => [
+            'icon_classes' => 'dashicons dashicons-update',
+            'text' => esc_html__( 'Change Settings', 'falang-for-elementor-lite' ),
+            'url' => $elementor_settings_url,
+        ],
         ];
 
         $this->print_admin_notice( $options );
