@@ -5,7 +5,7 @@ Tags: elementor, falang, multilanguage, multilingual,  translation
 Requires at least: 4.7
 Tested up to: 6.7
 Requires PHP: 5.6
-Stable tag: 1.25
+Stable tag: 1.26
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -80,6 +80,9 @@ Note : This plugin works with Falang. Make sure you have Falang installed and co
   First time users should read the [Falang for Elementor - Documentation](https://www.faboba.com/en/wordpress/falang-for-elementor/presentation.html), which explains the basics (with screenshots - in English).
 
 == Changelog ==
+
+= 1.26 (2025/01/24)
+* new service translation system icon (editor,text,textarea) (Pro version only)
 
 = 1.25 (2025/01/13)
 * Message if Elementor Element caching enabled (Falang for Elementor can't work in front-end)

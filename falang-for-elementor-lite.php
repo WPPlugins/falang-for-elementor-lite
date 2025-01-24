@@ -4,9 +4,9 @@
  * Description: Manage translation for Elementor with Falang
  * Author: Faboba
  * Author URI: https://www.faboba.com
- * Version: 1.25
- * Elementor tested up to: 3.26.4
- * Elementor Pro tested up to: 3.26.0
+ * Version: 1.26
+ * Elementor tested up to: 3.27.1
+ * Elementor Pro tested up to: 3.27.0
 */
 
 use Elementor\Controls_Manager;
@@ -251,6 +251,7 @@ class FalangElementor
      * @update 1.20 fix typo error in the new extra param's way
      * @update 1.21 add Translate button and hidden field
      * @update 1.23 add condition on field translation (display only if necessary)
+     * @update 1.26 remove hidden field/translate button use icon with parameter inside
      * */
     function after_section_end($section, $section_id)
     {
@@ -294,45 +295,67 @@ class FalangElementor
                     if (isset($falang_section['control']) && !empty($falang_section['control'])) {
 
                         //add section
-                        $section_label = isset($section_control['label']) ?  $section_control['label']:'';
+                        $section_label = isset($section_control['label']) ? $section_control['label'] : '';
                         $section->start_controls_section(
                             $section_name_locale,
                             [
-                                //'label' => __( $section_control['label'].' '.$language->locale, 'falang' ),
                                 'label' => '<span style="font-weight: 400;">' . $section_label . ' ' . $flag . '</span>',
                                 'tab' => $section_control['tab'],
                             ]
                         );
 
-                        //add for translate button hidden field for target (only 1 by section
-                        if (isset($elts[$widget_name]["translate_service"]) && $elts[$widget_name]["translate_service"]) {
-                            $this->add_hidden_language_field($section,$language);
-                        }
-
-
                         foreach ($falang_section['control'] as $key) {
                             $control = $section->get_controls($key);
                             $control_title = $control['name'] . $language_slug;
-                            $label = isset($control['label']) ?  $control['label']:'';
+                            $label = isset($control['label']) ? $control['label'] : '';
+
+                            //add translate button to supported field
+                            $icon_translate = "";
+                            if (in_array($control['type'],['text','textarea','wysiwyg'])) {
+                                //e-translate-button class is used in the js to add event
+                                if ($this->is_falang_for_elementor_pro_activated()){
+                                    $icon_translate = '<button  data-type="' . $control['type'] . '" 
+                                                            data-name="' . $control['name'] . '" 
+                                                            data-target="' . $language->locale . '" 
+                                                            style="margin-left:10px;border:none"
+                                                            title="Translate text"
+                                                            class="e-translate-button"> 
+                                                            <i class="fas fa-language"></i></button>';
+                                } else {
+                                    $icon_translate = '<button onclick="alert(\'This feature is only available with Falang for Elementor Pro.\')"
+                                                                title="Translate text (Pro only)"
+                                                               style="margin-left:10px;border:none" > 
+                                                            <i class="fas fa-language"></i></button>';
+                                }
+                            }
 
                             //build translated controls
                             $newControl = [
-                                'label' => trim($label. ' ' . $language->locale),
+                                'label' => trim($label . ' ' . $language->locale).$icon_translate,
                                 'type' => $control['type'],
                             ];
-                            if (isset($control['placeholder'])){$newControl['placeholder'] = $control['placeholder'];}
-                            if (isset($control['options'])){$newControl['options'] = $control['options'];}
-                            if (isset($control['label_block'])){$newControl['label_block'] = $control['label_block'];}
-                            if (isset($control['condition'])){$newControl['condition'] = $control['condition'];}
+                            if (isset($control['placeholder'])) {
+                                $newControl['placeholder'] = $control['placeholder'];
+                            }
+                            if (isset($control['options'])) {
+                                $newControl['options'] = $control['options'];
+                            }
+                            if (isset($control['label_block'])) {
+                                $newControl['label_block'] = $control['label_block'];
+                            }
+                            if (isset($control['condition'])) {
+                                $newControl['condition'] = $control['condition'];
+                            }
+
 
                             //add new control to the section
                             $section->add_control(
-                                $control_title,$newControl
+                                $control_title, $newControl
                             );
 
-                           //add translate button (need the language hidden field)
+                            //remove ai button disabled for now
                             if (isset($elts[$widget_name]["translate_service"]) && $elts[$widget_name]["translate_service"]) {
-                                $this->add_translate_button($section,$key,$language);
+                                //$newControl['ai'] = ['active' => true];//remove ai button if translate
                             }
 
                         }
@@ -354,16 +377,22 @@ class FalangElementor
 
                         foreach ($falang_section['repeatable'][0][$repeatable_name] as $key) {
                             //construct elt to add
-                            $label = isset($control['fields'][$key]['label'])?$control['fields'][$key]['label']:"";
+                            $label = isset($control['fields'][$key]['label']) ? $control['fields'][$key]['label'] : "";
                             $newControl =
                                 [
                                     'name' => $control['fields'][$key]['name'] . $language_slug,
                                     'label' => $label . '&nbsp;<span>' . $flag . '</span>',
                                     'type' => $control['fields'][$key]['type']
                                 ];
-                            if (isset($control['fields'][$key]['placeholder'])){$newControl['placeholder'] = $control['fields'][$key]['placeholder'];}
-                            if (isset($control['fields'][$key]['label_block'])){$newControl['label_block'] = $control['fields'][$key]['label_block'];}
-                            if (isset($control['fields'][$key]['condition'])){$newControl['condition'] = $control['fields'][$key]['condition'];}
+                            if (isset($control['fields'][$key]['placeholder'])) {
+                                $newControl['placeholder'] = $control['fields'][$key]['placeholder'];
+                            }
+                            if (isset($control['fields'][$key]['label_block'])) {
+                                $newControl['label_block'] = $control['fields'][$key]['label_block'];
+                            }
+                            if (isset($control['fields'][$key]['condition'])) {
+                                $newControl['condition'] = $control['fields'][$key]['condition'];
+                            }
 
                             $control['fields'][$this->getTranslatedFieldName($key, $language)] = $newControl;
                         }
@@ -522,7 +551,7 @@ class FalangElementor
      */
     public function after_section_end_add_free_message($section, $section_id)
     {
-        if (!$this->is_edit_mode()){
+        if (!$this->is_edit_mode()) {
             return;
         }
 
@@ -593,7 +622,7 @@ class FalangElementor
                         'raw' => esc_html__('The Falang for Elementor Pro is needed to translate this widget.', 'falang-for-elementor-lite'),
                         'type' => Controls_Manager::RAW_HTML,
                         'content_classes' => 'elementor-panel-alert elementor-panel-alert-danger',
-                        'name' => $key. '_fake',//fake name to remove notice
+                        'name' => $key . '_fake',//fake name to remove notice
                     ];
                 //$control['fields'][$this->getTranslatedFieldName($key, $language)] = $elt;
                 $control['fields'][$key . '_fake'] = $elt;
@@ -614,21 +643,22 @@ class FalangElementor
      * @since 1.14
      *
      */
-    public function fix_wrapper_link_eael(){
+    public function fix_wrapper_link_eael()
+    {
         global $wp_filter;
         global $wp_current_filter;
         //see https://brickslabs.com/removing-action-filter-inside-a-plugins-namespaced-class-constructor/
         $hook = 'elementor/frontend/before_render';
         $class = 'Essential_Addons_Elementor\Extensions\Wrapper_Link';
-        if (isset($wp_filter[$hook])){
+        if (isset($wp_filter[$hook])) {
             $filter = $wp_filter[$hook];
-            foreach ( $filter as $priority => $callbacks ) {
+            foreach ($filter as $priority => $callbacks) {
                 // loop through all the callbacks for the current priority
-                foreach ( $callbacks as $callback ) {
+                foreach ($callbacks as $callback) {
                     // check if the callback is an array and the first element is the Eventin class
-                    if ( is_array( $callback['function'] ) && $callback['function'][0] instanceof $class ) {
+                    if (is_array($callback['function']) && $callback['function'][0] instanceof $class) {
                         // remove the callback
-                        remove_filter( $hook, $callback['function'], $priority );
+                        remove_filter($hook, $callback['function'], $priority);
                     }
                 }
             }
@@ -636,7 +666,7 @@ class FalangElementor
         //add falang for Elementor front-end translation
         add_action('elementor/frontend/before_render', array($this, 'frontend_widget_before_render'), 1, 1);
 
-        if (isset($wp_filter[$hook])){
+        if (isset($wp_filter[$hook])) {
             //don't work on 8.1+ version
             //add_action('elementor/frontend/before_render', array('Essential_Addons_Elementor\Extensions\Wrapper_Link','before_render'), 1);
         }
@@ -647,7 +677,8 @@ class FalangElementor
      * @from 1.18
      * Check if we are on Edit mode
     */
-    public function is_edit_mode(){
+    public function is_edit_mode()
+    {
         return Plugin::$instance->editor->is_edit_mode();
     }
 
@@ -657,54 +688,17 @@ class FalangElementor
      * from 1.21
      *
      * */
-    private function add_hidden_language_field(&$section,$language){
+    private function add_hidden_language_field(&$section, $language)
+    {
         $language_slug = sanitize_key('_' . $language->locale);
         $section->add_control(
-            'targetLang'. $language_slug,[
+            'targetLang' . $language_slug, [
                 'type' => Controls_Manager::HIDDEN,
                 'label' => '',
                 'default' => $language->locale
             ]
         );
     }
-
-    /*
-     * Add translate button after the editor
-     *
-     * from 1.21
-     *
-     * */
-    private function add_translate_button(&$section,$key,$language){
-        $language_slug = sanitize_key('_' . $language->locale);
-        $text = 'Translate (Pro Only)';
-        if ($this->is_falang_for_elementor_pro_activated()){
-            $text = 'Translate';
-            if (!Falang()->get_model()->get_option('enable_service')){
-                $text = "Translate (not enabled)";
-            }
-        }
-
-        //add event on pro version and service enabled
-        $event = '';
-        if ($this->is_falang_for_elementor_pro_activated() && Falang()->get_model()->get_option('enable_service')){
-            $event = 'service:content:translate';
-        }
-
-        $section->add_control(
-            'generate_'.$key. $language_slug,
-            [
-                'type' => Controls_Manager::BUTTON,
-                'label' => '',
-                'show_label' => false,
-                'text' => esc_html__($text, 'falang-for-elmentor-lite'),
-                'button_type' => 'translate',//elementor-button-translate class
-                'event' => $event
-            ]
-        );
-
-    }
-
-
 }
 
 $FalangElementor = FalangElementor::getInstance();
