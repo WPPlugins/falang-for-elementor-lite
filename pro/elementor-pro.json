@@ -3,21 +3,25 @@
   {
     "animated-headline": "text_elements",
     "blockquote": "section_blockquote_content",
-    "flip-box": "section_side_a_content",
     "call-to-action": "section_content",
     "countdown": "section_countdown",
+    "flip-box": "section_side_a_content",
     "login":"section_button_content",
     "post-navigation": "section_post_navigation_content",
-    "posts": "section_pagination"
+    "posts": "section_pagination",
+    "wc-add-to-cart": "section_button",
+    "woocommerce-cart": "section_order_summary",
+    "woocommerce-checkout-page": "section_content",
+    "woocommerce-my-account": "section_menu_icon_content"
   }
 ,
   "repeatable":
   {
     "form":["section_form_fields","form_fields"],
-    "slides": ["section_slides","slides"],
     "hotspot": ["hotspot_section","hotspot"],
     "media-carousel": ["section_slides","slides"],
     "price-list": ["section_list","price_list"],
+    "slides": ["section_slides","slides"],
     "testimonial-carousel": ["section_slides","slides"]
   }
 

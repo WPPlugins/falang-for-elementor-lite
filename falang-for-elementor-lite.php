@@ -4,7 +4,7 @@
  * Description: Manage translation for Elementor with Falang
  * Author: Faboba
  * Author URI: https://www.faboba.com
- * Version: 1.26
+ * Version: 1.27
  * Elementor tested up to: 3.27.1
  * Elementor Pro tested up to: 3.27.0
 */
@@ -52,6 +52,7 @@ class FalangElementor
         add_action('plugins_loaded', array($this, 'init_widgets'));
 
         add_action('init', array($this, 'init'));
+
     }
 
     /**
@@ -311,27 +312,27 @@ class FalangElementor
 
                             //add translate button to supported field
                             $icon_translate = "";
-                            if (in_array($control['type'],['text','textarea','wysiwyg'])) {
+                            if (in_array($control['type'], ['text', 'textarea', 'wysiwyg'])) {
                                 //e-translate-button class is used in the js to add event
-                                if ($this->is_falang_for_elementor_pro_activated()){
+                                if ($this->is_falang_for_elementor_pro_activated()) {
                                     $icon_translate = '<button  data-type="' . $control['type'] . '" 
                                                             data-name="' . $control['name'] . '" 
                                                             data-target="' . $language->locale . '" 
                                                             style="margin-left:10px;border:none"
                                                             title="Translate text"
                                                             class="e-translate-button"> 
-                                                            <i class="fas fa-language"></i></button>';
+                                                            <i class="eicon-globe"></i></button>';
                                 } else {
                                     $icon_translate = '<button onclick="alert(\'This feature is only available with Falang for Elementor Pro.\')"
                                                                 title="Translate text (Pro only)"
                                                                style="margin-left:10px;border:none" > 
-                                                            <i class="fas fa-language"></i></button>';
+                                                            <i class="eicon-globe"></i></button>';
                                 }
                             }
 
                             //build translated controls
                             $newControl = [
-                                'label' => trim($label . ' ' . $language->locale).$icon_translate,
+                                'label' => trim($label . ' ' . $language->locale) . $icon_translate,
                                 'type' => $control['type'],
                             ];
                             if (isset($control['placeholder'])) {
@@ -682,23 +683,5 @@ class FalangElementor
         return Plugin::$instance->editor->is_edit_mode();
     }
 
-    /*
-     * Add target hidden language field in the section use to translate
-     *
-     * from 1.21
-     *
-     * */
-    private function add_hidden_language_field(&$section, $language)
-    {
-        $language_slug = sanitize_key('_' . $language->locale);
-        $section->add_control(
-            'targetLang' . $language_slug, [
-                'type' => Controls_Manager::HIDDEN,
-                'label' => '',
-                'default' => $language->locale
-            ]
-        );
-    }
 }
-
 $FalangElementor = FalangElementor::getInstance();

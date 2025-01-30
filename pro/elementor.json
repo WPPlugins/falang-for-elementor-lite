@@ -20,6 +20,7 @@
   "repeatable":
     {
       "icon-list":["section_icon","icon_list"],
+      "nested-accordion": ["section_items","items"],
       "nested-tabs": ["section_tabs","tabs"],
       "tabs":["section_tabs","tabs"],
       "toggle":["section_toggle","tabs"]
