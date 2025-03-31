@@ -4,9 +4,9 @@
  * Description: Manage translation for Elementor with Falang
  * Author: Faboba
  * Author URI: https://www.faboba.com
- * Version: 1.27
- * Elementor tested up to: 3.27.1
- * Elementor Pro tested up to: 3.27.0
+ * Version: 1.28
+ * Elementor tested up to: 3.28.2
+ * Elementor Pro tested up to: 3.28.2
 */
 
 use Elementor\Controls_Manager;
@@ -253,6 +253,8 @@ class FalangElementor
      * @update 1.21 add Translate button and hidden field
      * @update 1.23 add condition on field translation (display only if necessary)
      * @update 1.26 remove hidden field/translate button use icon with parameter inside
+     * @update 1.28 improve display on repeatable item with tab
+     *
      * */
     function after_section_end($section, $section_id)
     {
@@ -395,6 +397,16 @@ class FalangElementor
                                 $newControl['condition'] = $control['fields'][$key]['condition'];
                             }
 
+                            if (isset($control['fields'][$key]['tab'])) {
+                                $newControl['tab'] = $control['fields'][$key]['tab'];
+                            }
+                            if (isset($control['fields'][$key]['inner_tab'])) {
+                                $newControl['inner_tab'] = $control['fields'][$key]['inner_tab'];
+                            }
+                            if (isset($control['fields'][$key]['tabs_wrapper'])) {
+                                $newControl['tabs_wrapper'] = $control['fields'][$key]['tabs_wrapper'];
+                            }
+
                             $control['fields'][$this->getTranslatedFieldName($key, $language)] = $newControl;
                         }
 
@@ -461,7 +473,7 @@ class FalangElementor
                         foreach ($repeatable as $index => $repeat) {
                             $settings_key = $this->getTranslatedFieldName($key, $current_language);
                             if (isset($repeat[$settings_key]) && !empty($repeat[$settings_key])) {
-                                $repeatable[$index][$key] = $repeat[$settings_key];
+                                 $repeatable[$index][$key] = $repeat[$settings_key];
                             }
                         }
                     }
