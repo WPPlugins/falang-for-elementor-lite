@@ -4,8 +4,8 @@
  * Description: Manage translation for Elementor with Falang
  * Author: Faboba
  * Author URI: https://www.faboba.com
- * Version: 1.28
- * Elementor tested up to: 3.28.2
+ * Version: 1.29
+ * Elementor tested up to: 3.28.3
  * Elementor Pro tested up to: 3.28.2
 */
 
@@ -72,6 +72,7 @@ class FalangElementor
      * @since 1.8 add falang_is_supported_builder
      * @update 1.9 add message on lite version for supported widget on pro
      * @update 1.24 remove code for essential addon's wrapper link and use classic way with priority
+     * @update 1.29 add bdthemes-element-pack pro wrapper link workaround
      */
     function init()
     {
@@ -104,6 +105,7 @@ class FalangElementor
             is_plugin_active('lastudio/lastudio.php') ||
             is_plugin_active('essential-addons-for-elementor-lite/essential_adons_elementor.php') ||
             is_plugin_active('bdthemes-element-pack-lite/bdthemes-element-pack-lite.php') ||
+            is_plugin_active('bdthemes-element-pack/bdthemes-element-pack.php') ||
             is_plugin_active('powerpack-elements/powerpack-elements.php') ||
             is_plugin_active('lastudio-element-kit/lastudio-element-kit.php')) {
             add_action('elementor/frontend/before_render', array($this, 'frontend_widget_before_render'), 1, 1);

@@ -5,7 +5,7 @@ Tags: elementor, falang, multilanguage, multilingual,  translation
 Requires at least: 4.7
 Tested up to: 6.7
 Requires PHP: 5.6
-Stable tag: 1.28
+Stable tag: 1.29
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -34,7 +34,7 @@ The Pro version add the other element from
 * Element Addon Elementor
 * Essential Addons for Elementor
 * UICore Elements
-* Element Pack Pro (BdThemes)
+* Element Pack Lite & Pro (BdThemes)
 * Happy
 * Nexgen
 * OceanWP
@@ -80,6 +80,10 @@ Note : This plugin works with Falang. Make sure you have Falang installed and co
   First time users should read the [Falang for Elementor - Documentation](https://www.faboba.com/en/wordpress/falang-for-elementor/presentation.html), which explains the basics (with screenshots - in English).
 
 == Changelog ==
+
+= 1.29 (2025/04/08)
+* fix translation with Element pack pro and wrapper link (bdTheme)
+* add list of Element pack module supported
 
 = 1.28 (2025/03/31)
 * improve display with repeatable element with tab like slides

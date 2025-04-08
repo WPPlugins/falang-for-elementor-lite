@@ -1,0 +1,23 @@
+{
+  "single" :
+    {
+      "bdt-advanced-button": "section_button",
+      "bdt-advanced-heading":"section_content_heading",
+      "bdt-advanced-icon-box":"section_content_icon_box",
+      "bdt-age-gate":"section_modal_form",
+      "bdt-animated-link":"section_content_animated_link",
+      "bdt-business-hours":"section_business_days_layout",
+      "bdt-call-out":"section_content_layout",
+      "bdt-contact-form":"section_content_submit_button",
+      "bdt-cookie-consent":"section_content_layout",
+      "bdt-countdown":"section_content_additional",
+      "bdt-creative-button":"section_creative_button",
+      "bdt-dual-button":"section_content_button",
+      "bdt-static-carousel":"section_content_readmore"
+    },
+  "repeatable":{
+    "bdt-accordion": ["section_title","tabs"],
+    "bdt-business-hours": ["section_business_days_layout","business_days_times"],
+    "bdt-custom-gallery": ["section_custom_gallery_content","gallery"]
+  }
+}
