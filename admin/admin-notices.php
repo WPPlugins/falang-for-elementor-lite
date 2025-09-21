@@ -96,6 +96,7 @@ class Admin_Notices
      * Displays notices
      *
      * @since 1.3
+     * @update 1.3.31 add message if cache enabled (no more in experimental system)
      */
     public function admin_notices()
     {
@@ -108,7 +109,16 @@ class Admin_Notices
             //Core notices are always displayed
 
             //add message if experirement cache is enabled
-            if (Plugin::$instance->experiments->is_feature_active('e_element_cache')) {
+            //keep code for 1 or 2 version
+//            if (Plugin::$instance->experiments->is_feature_active('e_element_cache')) {
+//                if ($this->notice_element_cache_enabled()) {
+//                    return;
+//                }
+//            }
+
+            //add message if experirement cache is enabled (no more in experimental)
+            $is_element_cache_active = 'disable' !== get_option( 'elementor_element_cache_ttl', '' );
+            if ($is_element_cache_active){
                 if ($this->notice_element_cache_enabled()) {
                     return;
                 }
@@ -272,13 +282,18 @@ class Admin_Notices
         return implode(' ', $rendered_attributes);
     }
 
+    /*
+     * Print the admin notice
+     * @update 1.31 default class error to be displayed bellow the Heading
+     *
+     * */
     public function print_admin_notice(array $options)
     {
         $default_options = [
             'id' => null,
             'title' => '',
             'description' => '',
-            'classes' => ['notice', 'falang-notice'], // We include WP's default notice class so it will be properly handled by WP's js handler
+            'classes' => ['error', 'falang-notice'], // We include WP's default notice class so it will be properly handled by WP's js handler
             'type' => '',
             'dismissible' => true,
             'icon' => 'icon-falang-for-elementor',
@@ -316,39 +331,39 @@ class Admin_Notices
             $wrapper_attributes['data-notice_id'] = $options['id'];
         }
         ?>
-        <div <?php echo self::render_html_attributes($wrapper_attributes); ?>>
-            <?php echo $dismiss_button; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
-            <div class="falang-notice__aside">
-                <?php echo $icon; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+            <div <?php echo self::render_html_attributes($wrapper_attributes); ?> >
+                <?php echo $dismiss_button; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+                <div class="falang-notice__aside">
+                    <?php echo $icon; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+                </div>
+                <div class="falang-notice__content">
+                    <?php if ($options['title']) { ?>
+                        <h3><?php echo wp_kses_post($options['title']); ?></h3>
+                    <?php } ?>
+
+                    <?php if ($options['description']) { ?>
+                        <p><?php echo wp_kses_post($options['description']); ?></p>
+                    <?php } ?>
+
+                    <?php if (!empty($options['button']['text']) || !empty($options['button_secondary']['text'])) { ?>
+                        <div class="falang-notice__actions">
+                            <?php
+                            foreach ([$options['button'], $options['button_secondary']] as $index => $button_settings) {
+                                if (empty($button_settings['variant']) && $index) {
+                                    $button_settings['variant'] = 'outline';
+                                }
+
+                                if (empty($button_settings['text'])) {
+                                    continue;
+                                }
+
+                                $button = new Button($button_settings);
+                                $button->print_button();
+                            } ?>
+                        </div>
+                    <?php } ?>
+                </div>
             </div>
-            <div class="falang-notice__content">
-                <?php if ($options['title']) { ?>
-                    <h3><?php echo wp_kses_post($options['title']); ?></h3>
-                <?php } ?>
-
-                <?php if ($options['description']) { ?>
-                    <p><?php echo wp_kses_post($options['description']); ?></p>
-                <?php } ?>
-
-                <?php if (!empty($options['button']['text']) || !empty($options['button_secondary']['text'])) { ?>
-                    <div class="falang-notice__actions">
-                        <?php
-                        foreach ([$options['button'], $options['button_secondary']] as $index => $button_settings) {
-                            if (empty($button_settings['variant']) && $index) {
-                                $button_settings['variant'] = 'outline';
-                            }
-
-                            if (empty($button_settings['text'])) {
-                                continue;
-                            }
-
-                            $button = new Button($button_settings);
-                            $button->print_button();
-                        } ?>
-                    </div>
-                <?php } ?>
-            </div>
-        </div>
         <?php
     }
 
@@ -490,6 +505,8 @@ class Admin_Notices
      * First activation notice
      *
      * @since 1.3
+     * @update 1.3.31   update message no more in experimental
+     *                  the class need to start with error to be display below the heading
      */
     private function notice_element_cache_enabled()
     {
@@ -503,9 +520,8 @@ class Admin_Notices
 
         $options = [
             'title' => esc_html__('Elementor: Experimental Cache', 'falang-for-elementor-lite'),
-            'description' => __('Elementor experimental caching is enabled, you have to disabled it to make Falang for Elementor working on Front-end. Elementor / Settings / Features', 'falang-for-elementor-lite'),
+            'description' => __('Elementor caching is enabled, you have to disabled it to make Falang for Elementor working on Front-end. Elementor / Settings / Performance', 'falang-for-elementor-lite'),
             'id' => $notice_id,
-            'classes' => ['alert', 'falang-notice'],
             'button' => [
                 'icon_classes' => 'dashicons dashicons-update',
                 'text' => esc_html__('Change Settings', 'falang-for-elementor-lite'),
