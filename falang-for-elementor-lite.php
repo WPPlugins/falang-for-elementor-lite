@@ -4,7 +4,7 @@
  * Description: Manage translation for Elementor with Falang
  * Author: Faboba
  * Author URI: https://www.faboba.com
- * Version: 1.31
+ * Version: 1.32
  * Elementor tested up to: 3.32.2
  * Elementor Pro tested up to: 3.32.1
 */
