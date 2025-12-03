@@ -4,8 +4,8 @@
  * Description: Manage translation for Elementor with Falang
  * Author: Faboba
  * Author URI: https://www.faboba.com
- * Version: 1.32
- * Elementor tested up to: 3.32.2
+ * Version: 1.33
+ * Elementor tested up to: 3.33.2
  * Elementor Pro tested up to: 3.32.1
 */
 
@@ -256,6 +256,7 @@ class FalangElementor
      * @update 1.23 add condition on field translation (display only if necessary)
      * @update 1.26 remove hidden field/translate button use icon with parameter inside
      * @update 1.28 improve display on repeatable item with tab
+     * @update 1.33 remove a warning if key exist in the json but not in the widget can be a change in the widget
      *
      * */
     function after_section_end($section, $section_id)
@@ -311,6 +312,7 @@ class FalangElementor
 
                         foreach ($falang_section['control'] as $key) {
                             $control = $section->get_controls($key);
+                            if (!isset($control['name'])){continue;}//remove warning if exist in json but not in the widget (can be a change in the widget)
                             $control_title = $control['name'] . $language_slug;
                             $label = isset($control['label']) ? $control['label'] : '';
 

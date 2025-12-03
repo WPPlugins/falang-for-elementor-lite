@@ -1,0 +1,22 @@
+{
+  "single" :
+    {
+      "pxl_button": "section_content",
+      "pxl_contact_form": "tab_content",
+      "pxl_counter": "section_content",
+      "pxl_heading": "section_content",
+      "pxl_icon_box": "section_content",
+      "pxl_image": "tab_content",
+      "pxl_link": "section_content",
+      "pxl_logo": "section_content",
+      "pxl_process": "section_content",
+      "pxl_text_editor": "section_content"
+    },
+  "repeatable":{
+    "pxl_icon_box_carousel":["section_content","items"],
+    "pxl_list":["section_content","lists"],
+    "pxl_slider1":["section_content","items"],
+    "pxl_tabs":["tab_content","tabs"],
+    "pxl_testimonial_carousel":["section_content","testimonial"]
+  }
+}
