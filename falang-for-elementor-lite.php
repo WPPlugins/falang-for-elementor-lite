@@ -4,9 +4,9 @@
  * Description: Manage translation for Elementor with Falang
  * Author: Faboba
  * Author URI: https://www.faboba.com
- * Version: 1.33
- * Elementor tested up to: 3.33.2
- * Elementor Pro tested up to: 3.32.1
+ * Version: 1.34
+ * Elementor tested up to: 4.0.6
+ * Elementor Pro tested up to: 4.0.4
 */
 
 use Elementor\Controls_Manager;
@@ -73,6 +73,7 @@ class FalangElementor
      * @update 1.9 add message on lite version for supported widget on pro
      * @update 1.24 remove code for essential addon's wrapper link and use classic way with priority
      * @update 1.29 add bdthemes-element-pack pro wrapper link workaround
+     * @update 1.34 fix Elementor Pro with module condition load widget before falang
      */
     function init()
     {
@@ -96,8 +97,11 @@ class FalangElementor
         }
 
         //frontend translation
-        add_action('elementor/frontend/widget/before_render', array($this, 'frontend_widget_before_render'), 9, 1);
+        //replace elementor/frontend/widget/before_render to elementor/frontend/before_render
+        //since Elementor 4 thd display condition module load the Element settings boefore falang widget before render
+        add_action('elementor/frontend/before_render', array($this, 'frontend_widget_before_render'), 9, 1);
 
+        //since 1.34 version perhaps no more usefull due to use of elementor/frontend/before_render except the priority
         //happy elementor wrapper link fix
         //lastudio fix wrapper link
         //powerpro pack wrapper link and custom cursor

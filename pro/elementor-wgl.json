@@ -1,0 +1,11 @@
+{
+  "single" :
+    {
+      "wgl-button": "content_general",
+      "wgl-contact-form-7": "section_content_general",
+      "wgl-double-heading": "content_general",
+      "wgl-showcase": "content_general",
+      "wgl-text-editor": "content_general"
+    },
+  "repeatable":{}
+}

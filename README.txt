@@ -3,9 +3,9 @@ Contributors: sbouey
 Donate link: www.faboba.com/falangw/
 Tags: elementor, falang, multilanguage, multilingual,  translation
 Requires at least: 4.7
-Tested up to: 6.8
+Tested up to: 7.0
 Requires PHP: 5.6
-Stable tag: 1.33
+Stable tag: 1.34
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -49,6 +49,7 @@ The Pro version add the other element from
 * Themesflats addons
 * Case theme
 * wpforms
+* WGL
 Other Widget/Theme can be done on demand.
 
 = Quick start video =
@@ -82,6 +83,11 @@ Note : This plugin works with Falang. Make sure you have Falang installed and co
   First time users should read the [Falang for Elementor - Documentation](https://www.faboba.com/en/wordpress/falang-for-elementor/presentation.html), which explains the basics (with screenshots - in English).
 
 == Changelog ==
+= 1.34 (2026/05/07)
+* Fix front-end translation with Elementor pro 4
+* add list of WGL PRO addon's supported
+* Compatile WordPress 6.9
+
 = 1.33 (2025/12/02)
 * add list of gurus/case addons supported
 
