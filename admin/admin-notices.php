@@ -96,12 +96,15 @@ class Admin_Notices
      * Displays notices
      *
      * @since 1.3
-     * @update 1.3.31 add message if cache enabled (no more in experimental system)
+     * @update 1.31 add message if cache enabled (no more in experimental system)
+     * @update 1.35 since 1.38 of Falang for Elementor Pro the cache is supported the message is no more displayed
+     *                fix $notice not initialize
      */
     public function admin_notices()
     {
         $this->install_time = $this->get_install_time();
-        $this->current_screen_id = get_current_screen()->id;
+        $screen = get_current_screen();
+        $this->current_screen_id = $screen ? $screen->id : '';
 
         if (current_user_can('manage_options')) {
 
@@ -109,25 +112,19 @@ class Admin_Notices
             //Core notices are always displayed
 
             //add message if experirement cache is enabled
-            //keep code for 1 or 2 version
-//            if (Plugin::$instance->experiments->is_feature_active('e_element_cache')) {
-//                if ($this->notice_element_cache_enabled()) {
-//                    return;
-//                }
-//            }
+            //since falang for elementor pro >= 1.38 cache is supported.
+            $is_element_cache_active = 'disable' !== get_option('elementor_element_cache_ttl', '');
 
-            //add message if experirement cache is enabled (no more in experimental)
-            $is_element_cache_active = 'disable' !== get_option( 'elementor_element_cache_ttl', '' );
-            if ($is_element_cache_active){
+            if ($is_element_cache_active && !$this->is_pro_supporting_element_cache()) {
                 if ($this->notice_element_cache_enabled()) {
                     return;
                 }
             }
 
-            //upgrade notice is displayed only when necessary return true)
+            //first activation notice, displayed until dismissed
             //on false try to display other notice
             if ($this->can_display_notice('first_activation') && !$this->is_dismissed('first_activation')) {
-                if ($this->notice_upgrade_plugin()) {
+                if ($this->notice_first_activation()) {
                     return;
                 }
             }
@@ -139,9 +136,12 @@ class Admin_Notices
                 }
             }
 
+            $notices     = $this->get_notices();
+            $last_notice = end($notices);
+
             // Custom notices are displayed with a time space
             // no test on dismissed to allow loop on custom notices
-            foreach ($this->get_notices() as $notice) {
+            foreach ($notices as $notice) {
                 if (apply_filters('falang_for_elementor_lite_notices', $notice))
                     if ($this->can_display_notice($notice) && $this->is_time($notice) && !$this->is_dismissed($notice)) {
                         $method_callback = "notice_{$notice}";
@@ -153,13 +153,37 @@ class Admin_Notices
 
             //all notices are displayed we can now reset it after the last execution time
             //and the time is done
-            if ($this->can_display_notice($notice) && $this->is_time($notice) && $this->all_notices_displayed()) {
+            if ($this->can_display_notice($last_notice) && $this->is_time($last_notice) && $this->all_notices_displayed()) {
                 $this->reset_dismissed_notice();
             }
 
         }
     }
 
+
+    /**
+     * check if the falang elementor support the cache
+     *
+     * @return bool
+     * @since 1.38
+     *
+     */
+    private function is_pro_supporting_element_cache(): bool
+    {
+        $pro_file = 'falang-for-elementor/falang-for-elementor.php';
+
+        if (!function_exists('get_plugins')) {
+            require_once ABSPATH . 'wp-admin/includes/plugin.php';
+        }
+
+        if (!is_plugin_active($pro_file)) {
+            return false;
+        }
+
+        $data = get_plugin_data(WP_PLUGIN_DIR . '/' . $pro_file, false, false);
+
+        return version_compare($data['Version'] ?? '0', '1.38', '>=');
+    }
     /**
      * Should we display notices on this screen?
      *
@@ -194,6 +218,14 @@ class Admin_Notices
         $show_on_screens = array(
             'dashboard',
             'plugins',
+            'toplevel_page_falang-translation',
+            'falang_page_falang-terms',
+            'falang_page_falang-menus',
+            'falang_page_falang-strings',
+            'falang_page_falang-options',
+            'falang_page_falang-language',
+            'falang_page_falang-settings',
+            'falang_page_falang-help'
         );
 
         /**
@@ -208,19 +240,8 @@ class Admin_Notices
         return apply_filters(
             'falang_for_elementor_can_display_notice',
             in_array(
-                $screen->id,
-                array(
-                    'dashboard',
-                    'plugins',
-                    'toplevel_page_falang-translation',
-                    'falang_page_falang-terms',
-                    'falang_page_falang-menus',
-                    'falang_page_falang-strings',
-                    'falang_page_falang-options',
-                    'falang_page_falang-language',
-                    'falang_page_falang-settings',
-                    'falang_page_falang-help'
-                )
+                $screen_id,
+                $show_on_screens
             ),
             $notice
         );
@@ -507,6 +528,8 @@ class Admin_Notices
      * @since 1.3
      * @update 1.3.31   update message no more in experimental
      *                  the class need to start with error to be display below the heading
+     * @update 1.35 update title and message for Falang for Elementor Pro 1.38 supporting cache
+     *              set function not dismissible
      */
     private function notice_element_cache_enabled()
     {
@@ -516,12 +539,13 @@ class Admin_Notices
             return false;
         }
 
-        $elementor_settings_url = self_admin_url('admin.php?page=elementor-settings#tab-experiments');
+        $elementor_settings_url = self_admin_url('admin.php?page=elementor-settings#tab-performance');
 
         $options = [
-            'title' => esc_html__('Elementor: Experimental Cache', 'falang-for-elementor-lite'),
-            'description' => __('Elementor caching is enabled, you have to disabled it to make Falang for Elementor working on Front-end. Elementor / Settings / Performance', 'falang-for-elementor-lite'),
+            'title' => esc_html__('Elementor: Cache', 'falang-for-elementor-lite'),
+            'description' => __('Elementor caching is enabled <br/>To use Falang for Elementor with Elementor caching enabled, you need <b>Falang for Elementor Pro 1.38 or later.</b><br/>If you are using the free version, you must disable Elementor caching to make Falang for Elementor work correctly on the front end.<br>Go to <b>Elementor → Settings → Performance</b> and disable caching.', 'falang-for-elementor-lite'),
             'id' => $notice_id,
+            'dismissible' => false,
             'button' => [
                 'icon_classes' => 'dashicons dashicons-update',
                 'text' => esc_html__('Change Settings', 'falang-for-elementor-lite'),

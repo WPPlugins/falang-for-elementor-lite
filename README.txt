@@ -3,9 +3,9 @@ Contributors: sbouey
 Donate link: www.faboba.com/falangw/
 Tags: elementor, falang, multilanguage, multilingual,  translation
 Requires at least: 4.7
-Tested up to: 7.0
+Tested up to: 7.2
 Requires PHP: 5.6
-Stable tag: 1.34
+Stable tag: 1.35
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -83,6 +83,16 @@ Note : This plugin works with Falang. Make sure you have Falang installed and co
   First time users should read the [Falang for Elementor - Documentation](https://www.faboba.com/en/wordpress/falang-for-elementor/presentation.html), which explains the basics (with screenshots - in English).
 
 == Changelog ==
+
+= 1.35 (2026/10/02)
+* Improved: Element cache notice now detects Falang for Elementor Pro 1.38 or later and no longer appears when Elementor caching is supported
+* Improved: Element cache notice message now states that Falang for Elementor Pro 1.38 or later is required, and the notice can no longer be dismissed while the issue remains
+* Updated: "Change Settings" button of the element cache notice now opens the Performance tab of Elementor settings
+* Fixed: first activation notice was never displayed
+* Fixed: possible PHP error in admin notices when the current screen is not available
+* Improved: admin notices code cleanup
+* Compatile WordPress 7.1
+
 = 1.34 (2026/05/07)
 * Fix front-end translation with Elementor pro 4
 * add list of WGL PRO addon's supported
